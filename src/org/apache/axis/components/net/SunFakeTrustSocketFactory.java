@@ -15,20 +15,23 @@
  */
 package org.apache.axis.components.net;
 
+import java.io.IOException;
+import java.security.cert.CertificateException;
+import java.security.cert.X509Certificate;
 import java.util.Hashtable;
 
 import org.apache.axis.components.logger.LogFactory;
 import org.apache.axis.utils.Messages;
 import org.apache.commons.logging.Log;
 
-import com.sun.net.ssl.SSLContext;
-import com.sun.net.ssl.TrustManager;
-import com.sun.net.ssl.X509TrustManager;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
 
 /**
  * Hook for Axis sender, allowing unsigned server certs
  */
-public class SunFakeTrustSocketFactory extends SunJSSESocketFactory {
+public class SunFakeTrustSocketFactory extends JSSESocketFactory {
 
     /** Field log           */
     protected static Log log =
@@ -41,6 +44,16 @@ public class SunFakeTrustSocketFactory extends SunJSSESocketFactory {
      */
     public SunFakeTrustSocketFactory(Hashtable attributes) {
         super(attributes);
+    }
+
+    protected void initFactory() throws IOException {
+        try {
+            sslFactory = getContext().getSocketFactory();
+        } catch (Exception e) {
+            IOException ioe = new IOException(e.getMessage());
+            ioe.initCause(e);
+            throw ioe;
+        }
     }
 
     /**
@@ -84,13 +97,13 @@ public class SunFakeTrustSocketFactory extends SunJSSESocketFactory {
          *
          * @return
          */
-        public boolean isClientTrusted(java.security.cert
-                .X509Certificate[] chain) {
+        public void checkClientTrusted(X509Certificate[] chain,
+                                       String authType)
+                throws CertificateException {
 
             if (log.isDebugEnabled()) {
                 log.debug(Messages.getMessage("ftsf03"));
             }
-            return true;
         }
 
         /**
@@ -100,13 +113,13 @@ public class SunFakeTrustSocketFactory extends SunJSSESocketFactory {
          *
          * @return
          */
-        public boolean isServerTrusted(java.security.cert
-                .X509Certificate[] chain) {
+        public void checkServerTrusted(X509Certificate[] chain,
+                                       String authType)
+                throws CertificateException {
 
             if (log.isDebugEnabled()) {
                 log.debug(Messages.getMessage("ftsf04"));
             }
-            return true;
         }
 
         /**
@@ -114,12 +127,12 @@ public class SunFakeTrustSocketFactory extends SunJSSESocketFactory {
          *
          * @return
          */
-        public java.security.cert.X509Certificate[] getAcceptedIssuers() {
+        public X509Certificate[] getAcceptedIssuers() {
 
             if (log.isDebugEnabled()) {
                 log.debug(Messages.getMessage("ftsf05"));
             }
-            return null;
+            return new X509Certificate[0];
         }
     }
 }

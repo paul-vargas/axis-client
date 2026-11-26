@@ -18,7 +18,6 @@ package org.apache.axis.components.image;
 
 import org.apache.axis.utils.Messages;
 import org.apache.axis.utils.IOUtils;
-import sun.awt.image.codec.JPEGImageEncoderImpl;
 
 import java.awt.Component;
 import java.awt.Graphics;
@@ -58,12 +57,14 @@ public class JDK13IO extends Component implements ImageIO {
             rendImage = new BufferedImage(image.getWidth(null), image.getHeight(null), 1);
             Graphics g = rendImage.createGraphics();
             g.drawImage(image, 0, 0, null);
+            g.dispose();
         }
 
         // Write the image to the output stream
         if ("image/jpeg".equals(mimeType)) {
-            JPEGImageEncoderImpl j = new JPEGImageEncoderImpl(os);
-            j.encode(rendImage);
+            if (!javax.imageio.ImageIO.write(rendImage, "jpg", os)) {
+                throw new IOException(Messages.getMessage("jpegOnly", mimeType));
+            }
         }
         else {
             throw new IOException(Messages.getMessage("jpegOnly", mimeType));
