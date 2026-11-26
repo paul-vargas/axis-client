@@ -660,6 +660,112 @@ implements org.w3c.dom.Document, java.io.Serializable {
             return true;
     }
 
+    public String getBaseURI() {
+        return delegate.getBaseURI();
+    }
+
+    public short compareDocumentPosition(Node other) throws DOMException {
+        return delegate.compareDocumentPosition(other);
+    }
+
+    public String getTextContent() throws DOMException {
+        return delegate.getTextContent();
+    }
+
+    public void setTextContent(String textContent) throws DOMException {
+        delegate.setTextContent(textContent);
+    }
+
+    public boolean isSameNode(Node other) {
+        return other == this || delegate.isSameNode(other);
+    }
+
+    public String lookupPrefix(String namespaceURI) {
+        return delegate.lookupPrefix(namespaceURI);
+    }
+
+    public boolean isDefaultNamespace(String namespaceURI) {
+        return delegate.isDefaultNamespace(namespaceURI);
+    }
+
+    public String lookupNamespaceURI(String prefix) {
+        return delegate.lookupNamespaceURI(prefix);
+    }
+
+    public boolean isEqualNode(Node other) {
+        return other == this || delegate.isEqualNode(other);
+    }
+
+    public Object getFeature(String feature, String version) {
+        return delegate.getFeature(feature, version);
+    }
+
+    public Object setUserData(String key, Object data,
+                              org.w3c.dom.UserDataHandler handler) {
+        return delegate.setUserData(key, data, handler);
+    }
+
+    public Object getUserData(String key) {
+        return delegate.getUserData(key);
+    }
+
+    public String getInputEncoding() {
+        return delegate.getInputEncoding();
+    }
+
+    public String getXmlEncoding() {
+        return delegate.getXmlEncoding();
+    }
+
+    public boolean getXmlStandalone() {
+        return delegate.getXmlStandalone();
+    }
+
+    public void setXmlStandalone(boolean xmlStandalone) throws DOMException {
+        delegate.setXmlStandalone(xmlStandalone);
+    }
+
+    public String getXmlVersion() {
+        return delegate.getXmlVersion();
+    }
+
+    public void setXmlVersion(String xmlVersion) throws DOMException {
+        delegate.setXmlVersion(xmlVersion);
+    }
+
+    public boolean getStrictErrorChecking() {
+        return delegate.getStrictErrorChecking();
+    }
+
+    public void setStrictErrorChecking(boolean strictErrorChecking) {
+        delegate.setStrictErrorChecking(strictErrorChecking);
+    }
+
+    public String getDocumentURI() {
+        return delegate.getDocumentURI();
+    }
+
+    public void setDocumentURI(String documentURI) {
+        delegate.setDocumentURI(documentURI);
+    }
+
+    public Node adoptNode(Node source) throws DOMException {
+        return delegate.adoptNode(source);
+    }
+
+    public org.w3c.dom.DOMConfiguration getDomConfig() {
+        return delegate.getDomConfig();
+    }
+
+    public void normalizeDocument() {
+        delegate.normalizeDocument();
+    }
+
+    public Node renameNode(Node node, String namespaceURI, String qualifiedName)
+            throws DOMException {
+        return delegate.renameNode(node, namespaceURI, qualifiedName);
+    }
+
     public String getPrefix() {
         throw new DOMException(DOMException.NOT_SUPPORTED_ERR, "");
     }

@@ -1276,6 +1276,100 @@ public class SOAPPart extends javax.xml.soap.SOAPPart implements Part
     public boolean hasAttributes(){
         return document.hasAttributes();
     }
+
+    public String getBaseURI() {
+        return document.getBaseURI();
+    }
+
+    public short compareDocumentPosition(Node other) throws DOMException {
+        return document.compareDocumentPosition(other);
+    }
+
+    public String getTextContent() throws DOMException {
+        return document.getTextContent();
+    }
+
+    public void setTextContent(String textContent) throws DOMException {
+        document.setTextContent(textContent);
+    }
+
+    public boolean isSameNode(Node other) {
+        return other == this || document.isSameNode(other);
+    }
+
+    public String lookupPrefix(String namespaceURI) {
+        return document.lookupPrefix(namespaceURI);
+    }
+
+    public boolean isDefaultNamespace(String namespaceURI) {
+        return document.isDefaultNamespace(namespaceURI);
+    }
+
+    public String lookupNamespaceURI(String prefix) {
+        return document.lookupNamespaceURI(prefix);
+    }
+
+    public boolean isEqualNode(Node other) {
+        return other == this || document.isEqualNode(other);
+    }
+
+    public Object getFeature(String feature, String version) {
+        return document.getFeature(feature, version);
+    }
+
+    public Object setUserData(String key, Object data,
+                              org.w3c.dom.UserDataHandler handler) {
+        return document.setUserData(key, data, handler);
+    }
+
+    public Object getUserData(String key) {
+        return document.getUserData(key);
+    }
+
+    public String getInputEncoding() {
+        return document.getInputEncoding();
+    }
+
+    public String getXmlEncoding() {
+        return document.getXmlEncoding();
+    }
+
+    public boolean getXmlStandalone() {
+        return document.getXmlStandalone();
+    }
+
+    public void setXmlStandalone(boolean xmlStandalone) throws DOMException {
+        document.setXmlStandalone(xmlStandalone);
+    }
+
+    public String getXmlVersion() {
+        return document.getXmlVersion();
+    }
+
+    public void setXmlVersion(String xmlVersion) throws DOMException {
+        document.setXmlVersion(xmlVersion);
+    }
+
+    public String getDocumentURI() {
+        return document.getDocumentURI();
+    }
+
+    public void setDocumentURI(String documentURI) {
+        document.setDocumentURI(documentURI);
+    }
+
+    public org.w3c.dom.DOMConfiguration getDomConfig() {
+        return document.getDomConfig();
+    }
+
+    public void normalizeDocument() {
+        document.normalizeDocument();
+    }
+
+    public Node renameNode(Node node, String namespaceURI, String qualifiedName)
+            throws DOMException {
+        return document.renameNode(node, namespaceURI, qualifiedName);
+    }
     
     public boolean isBodyStream() {
         return (currentForm == SOAPPart.FORM_INPUTSTREAM || currentForm == SOAPPart.FORM_BODYINSTREAM);        

@@ -107,7 +107,7 @@ public class UnsignedInt extends java.lang.Number implements java.lang.Comparabl
     // implement java.lang.comparable interface
     public int compareTo(Object obj) {
       if (lValue != null)
-        return lValue.compareTo(obj);
+        return lValue.compareTo(((UnsignedInt) obj).lValue);
       else
         if (equals(obj) == true)
             return 0;  // null == null

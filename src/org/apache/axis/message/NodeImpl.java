@@ -30,6 +30,7 @@ import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.w3c.dom.Text;
+import org.w3c.dom.UserDataHandler;
 import org.xml.sax.Attributes;
 import org.xml.sax.helpers.AttributesImpl;
 
@@ -37,6 +38,7 @@ import javax.xml.soap.SOAPElement;
 import javax.xml.soap.SOAPException;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 
 /**
@@ -62,6 +64,7 @@ public class NodeImpl implements org.w3c.dom.Node, javax.xml.soap.Node,
 
     protected boolean   _isDirty = false;
     private static final String NULL_URI_NAME = "intentionalNullURI";
+    private transient HashMap userData;
 
     /**
      * empty constructor
@@ -459,6 +462,146 @@ public class NodeImpl implements org.w3c.dom.Node, javax.xml.soap.Node,
      */
     public boolean isSupported(String feature, String version) {
         return false;  //TODO: Fix this for SAAJ 1.2 Implementation
+    }
+
+    public String getBaseURI() {
+        return textRep == null ? null : textRep.getBaseURI();
+    }
+
+    public short compareDocumentPosition(Node other) throws DOMException {
+        if (other == this) {
+            return 0;
+        }
+        if (!(other instanceof NodeImpl)) {
+            return (short) (DOCUMENT_POSITION_DISCONNECTED |
+                    DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC);
+        }
+
+        Node ancestor = getParentNode();
+        while (ancestor != null) {
+            if (ancestor == other) {
+                return (short) (DOCUMENT_POSITION_PRECEDING |
+                        DOCUMENT_POSITION_CONTAINS);
+            }
+            ancestor = ancestor.getParentNode();
+        }
+        ancestor = other.getParentNode();
+        while (ancestor != null) {
+            if (ancestor == this) {
+                return (short) (DOCUMENT_POSITION_FOLLOWING |
+                        DOCUMENT_POSITION_CONTAINED_BY);
+            }
+            ancestor = ancestor.getParentNode();
+        }
+        return (short) (DOCUMENT_POSITION_DISCONNECTED |
+                DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC);
+    }
+
+    public String getTextContent() throws DOMException {
+        if (textRep != null) {
+            return textRep.getNodeValue();
+        }
+
+        StringBuffer value = new StringBuffer();
+        NodeList childNodes = getChildNodes();
+        for (int i = 0; i < childNodes.getLength(); i++) {
+            String childValue = childNodes.item(i).getTextContent();
+            if (childValue != null) {
+                value.append(childValue);
+            }
+        }
+        return value.toString();
+    }
+
+    public void setTextContent(String textContent) throws DOMException {
+        String value = textContent == null ? "" : textContent;
+        if (textRep != null) {
+            setNodeValue(value);
+            return;
+        }
+
+        while (getFirstChild() != null) {
+            removeChild(getFirstChild());
+        }
+        if (value.length() > 0) {
+            appendChild(new org.apache.axis.message.Text(value));
+        }
+    }
+
+    public boolean isSameNode(Node other) {
+        return this == other;
+    }
+
+    public String lookupPrefix(String namespaceURI) {
+        if (namespaceURI == null) {
+            return null;
+        }
+        if (namespaceURI.equals(getNamespaceURI())) {
+            return getPrefix();
+        }
+        return parent == null ? null : parent.lookupPrefix(namespaceURI);
+    }
+
+    public boolean isDefaultNamespace(String namespaceURI) {
+        String prefix = lookupPrefix(namespaceURI);
+        return prefix == null || prefix.length() == 0;
+    }
+
+    public String lookupNamespaceURI(String prefix) {
+        if (prefix == null
+                ? getPrefix() == null
+                : prefix.equals(getPrefix())) {
+            return getNamespaceURI();
+        }
+        return parent == null ? null : parent.lookupNamespaceURI(prefix);
+    }
+
+    public boolean isEqualNode(Node other) {
+        if (other == null || getNodeType() != other.getNodeType()) {
+            return false;
+        }
+        if (!equal(getNodeName(), other.getNodeName())
+                || !equal(getLocalName(), other.getLocalName())
+                || !equal(getNamespaceURI(), other.getNamespaceURI())
+                || !equal(getPrefix(), other.getPrefix())
+                || !equal(getNodeValue(), other.getNodeValue())) {
+            return false;
+        }
+
+        NodeList otherChildren = other.getChildNodes();
+        NodeList thisChildren = getChildNodes();
+        if (otherChildren.getLength() != thisChildren.getLength()) {
+            return false;
+        }
+        for (int i = 0; i < thisChildren.getLength(); i++) {
+            if (!thisChildren.item(i).isEqualNode(otherChildren.item(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean equal(Object first, Object second) {
+        return first == null ? second == null : first.equals(second);
+    }
+
+    public Object getFeature(String feature, String version) {
+        return isSupported(feature, version) ? this : null;
+    }
+
+    public Object setUserData(String key, Object data,
+                              UserDataHandler handler) {
+        if (key == null) {
+            throw new NullPointerException("key");
+        }
+        if (userData == null) {
+            userData = new HashMap();
+        }
+        return data == null ? userData.remove(key) : userData.put(key, data);
+    }
+
+    public Object getUserData(String key) {
+        return userData == null ? null : userData.get(key);
     }
 
     /**

@@ -1664,6 +1664,28 @@ public class MessageElement extends NodeImpl implements SOAPElement,
         return false;
     }
 
+    public org.w3c.dom.TypeInfo getSchemaTypeInfo() {
+        return null;
+    }
+
+    public void setIdAttribute(String name, boolean isId)
+            throws DOMException {
+        throw new DOMException(DOMException.NOT_SUPPORTED_ERR,
+                "ID attribute metadata is not supported");
+    }
+
+    public void setIdAttributeNS(String namespaceURI, String localName,
+                                 boolean isId) throws DOMException {
+        throw new DOMException(DOMException.NOT_SUPPORTED_ERR,
+                "ID attribute metadata is not supported");
+    }
+
+    public void setIdAttributeNode(Attr idAttr, boolean isId)
+            throws DOMException {
+        throw new DOMException(DOMException.NOT_SUPPORTED_ERR,
+                "ID attribute metadata is not supported");
+    }
+
     /**
      * get an attribute by name
      * @param attrName of attribute

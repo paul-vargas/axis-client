@@ -190,6 +190,23 @@ public class Text extends NodeImpl implements javax.xml.soap.Text {
         textRep.deleteData(offset, count);
     }
 
+    public boolean isElementContentWhitespace() {
+        return textRep instanceof org.w3c.dom.Text
+                && ((org.w3c.dom.Text) textRep).isElementContentWhitespace();
+    }
+
+    public String getWholeText() {
+        return textRep instanceof org.w3c.dom.Text
+                ? ((org.w3c.dom.Text) textRep).getWholeText()
+                : getNodeValue();
+    }
+
+    public org.w3c.dom.Text replaceWholeText(String content) throws DOMException {
+        org.w3c.dom.Text result =
+                ((org.w3c.dom.Text) textRep).replaceWholeText(content);
+        return result == textRep ? this : result;
+    }
+
     public String toString()
     {
         return textRep.getNodeValue();
