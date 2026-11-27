@@ -202,6 +202,18 @@ public class SOAPBody extends MessageElement
         return bodyElement;
     }
 
+    public javax.xml.soap.SOAPBodyElement addBodyElement(QName name)
+            throws SOAPException {
+        SOAPBodyElement bodyElement =
+                new SOAPBodyElement(name.getNamespaceURI(),
+                                    name.getLocalPart());
+        if (name.getPrefix().length() > 0) {
+            bodyElement.setPrefix(name.getPrefix());
+        }
+        addChildElement(bodyElement);
+        return bodyElement;
+    }
+
     public javax.xml.soap.SOAPFault addFault(Name name, String s, Locale locale) throws SOAPException {
         AxisFault af = new AxisFault(new QName(name.getURI(), name.getLocalName()), s, "", new Element[0]);
         SOAPFault fault = new SOAPFault(af);
@@ -216,10 +228,39 @@ public class SOAPBody extends MessageElement
         return fault;
     }
 
+    public javax.xml.soap.SOAPFault addFault(QName name, String reason,
+                                             Locale locale)
+            throws SOAPException {
+        AxisFault af = new AxisFault(name, reason, "", new Element[0]);
+        SOAPFault fault = new SOAPFault(af);
+        addChildElement(fault);
+        return fault;
+    }
+
+    public javax.xml.soap.SOAPFault addFault(QName name, String reason)
+            throws SOAPException {
+        return addFault(name, reason, null);
+    }
+
     public javax.xml.soap.SOAPBodyElement addDocument(Document document) throws SOAPException {
         SOAPBodyElement bodyElement = new SOAPBodyElement(document.getDocumentElement());
         addChildElement(bodyElement);
         return bodyElement;
+    }
+
+    public Document extractContentAsDocument() throws SOAPException {
+        List children = getChildren();
+        if (children == null || children.isEmpty()) {
+            return null;
+        }
+        if (children.size() == 1 && children.get(0) instanceof SOAPBodyElement) {
+            try {
+                return ((SOAPBodyElement) children.get(0)).getAsDocument();
+            } catch (Exception e) {
+                throw new SOAPException(e);
+            }
+        }
+        throw new SOAPException("Cannot extract multiple body elements as one document");
     }
 
     public javax.xml.soap.SOAPFault addFault() throws SOAPException {

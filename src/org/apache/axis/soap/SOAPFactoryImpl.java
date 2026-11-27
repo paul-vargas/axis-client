@@ -18,7 +18,10 @@ package org.apache.axis.soap;
 import org.apache.axis.message.Detail;
 import org.apache.axis.message.MessageElement;
 import org.apache.axis.message.PrefixedQName;
+import org.apache.axis.message.SOAPFault;
+import org.apache.axis.AxisFault;
 
+import javax.xml.namespace.QName;
 import javax.xml.soap.Name;
 import javax.xml.soap.SOAPElement;
 import javax.xml.soap.SOAPException;
@@ -80,6 +83,18 @@ public class SOAPFactoryImpl extends javax.xml.soap.SOAPFactory {
     public javax.xml.soap.Detail createDetail()
             throws SOAPException {
         return new Detail();
+    }
+
+    public javax.xml.soap.SOAPFault createFault() throws SOAPException {
+        return new SOAPFault(new AxisFault(
+                new QName("", "Server"), "", "", new org.w3c.dom.Element[0]));
+    }
+
+    public javax.xml.soap.SOAPFault createFault(String reasonText,
+                                                  QName faultCode)
+            throws SOAPException {
+        return new SOAPFault(new AxisFault(
+                faultCode, reasonText, "", new org.w3c.dom.Element[0]));
     }
 
     public Name createName(String localName, String prefix, String uri)

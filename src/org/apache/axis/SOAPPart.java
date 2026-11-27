@@ -1277,6 +1277,28 @@ public class SOAPPart extends javax.xml.soap.SOAPPart implements Part
         return document.hasAttributes();
     }
 
+    public void recycleNode() {
+    }
+
+    public String getValue() {
+        return null;
+    }
+
+    public void setValue(String value) {
+    }
+
+    public void setParentElement(javax.xml.soap.SOAPElement parent)
+            throws SOAPException {
+        throw new SOAPException("SOAPPart cannot have a parent element");
+    }
+
+    public javax.xml.soap.SOAPElement getParentElement() {
+        return null;
+    }
+
+    public void detachNode() {
+    }
+
     public String getBaseURI() {
         return document.getBaseURI();
     }

@@ -1310,6 +1310,17 @@ public class MessageElement extends NodeImpl implements SOAPElement,
         return child;
     }
 
+    public SOAPElement addChildElement(QName childName) throws SOAPException {
+        MessageElement child =
+                new MessageElement(childName.getNamespaceURI(),
+                                   childName.getLocalPart());
+        if (childName.getPrefix().length() > 0) {
+            child.setPrefix(childName.getPrefix());
+        }
+        addChildElement(child);
+        return child;
+    }
+
     /**
      * add a child element in the message element's own namespace
      * @param localName
@@ -1415,6 +1426,17 @@ public class MessageElement extends NodeImpl implements SOAPElement,
         return this;
     }
 
+    public SOAPElement addAttribute(QName attrName, String value)
+        throws SOAPException {
+        try {
+            addAttribute(attrName.getPrefix(), attrName.getNamespaceURI(),
+                         attrName.getLocalPart(), value);
+        } catch (RuntimeException e) {
+            throw new SOAPException(e);
+        }
+        return this;
+    }
+
     /**
      * create a {@link Mapping} mapping and add to our namespace list.
      * @param prefix
@@ -1447,6 +1469,42 @@ public class MessageElement extends NodeImpl implements SOAPElement,
      */
     public String getAttributeValue(Name attrName) {
         return attributes.getValue(attrName.getURI(), attrName.getLocalName());
+    }
+
+    public String getAttributeValue(QName attrName) {
+        return attributes.getValue(attrName.getNamespaceURI(),
+                                    attrName.getLocalPart());
+    }
+
+    public Iterator getAllAttributesAsQNames() {
+        Vector result = new Vector(attributes.getLength());
+        for (int i = 0; i < attributes.getLength(); i++) {
+            result.add(new QName(attributes.getURI(i),
+                                 attributes.getLocalName(i)));
+        }
+        return result.iterator();
+    }
+
+    public QName createQName(String qualifiedName, String namespaceURI)
+            throws SOAPException {
+        int separator = qualifiedName.indexOf(':');
+        String prefix = "";
+        String localName = qualifiedName;
+        if (separator >= 0) {
+            prefix = qualifiedName.substring(0, separator);
+            localName = qualifiedName.substring(separator + 1);
+        }
+        return new QName(namespaceURI, localName, prefix);
+    }
+
+    public QName getElementQName() {
+        return getQName();
+    }
+
+    public SOAPElement setElementQName(QName qname) throws SOAPException {
+        setQName(qname);
+        setPrefix(qname.getPrefix());
+        return this;
     }
 
     /**
@@ -1522,6 +1580,18 @@ public class MessageElement extends NodeImpl implements SOAPElement,
             }
         }
         return removed;
+    }
+
+    public boolean removeAttribute(QName attrName) {
+        AttributesImpl attrs = makeAttributesEditable();
+        for (int i = 0; i < attrs.getLength(); i++) {
+            if (attrs.getURI(i).equals(attrName.getNamespaceURI()) &&
+                attrs.getLocalName(i).equals(attrName.getLocalPart())) {
+                attrs.removeAttribute(i);
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

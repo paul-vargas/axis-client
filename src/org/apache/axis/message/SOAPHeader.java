@@ -94,6 +94,54 @@ public class SOAPHeader extends MessageElement
         addChildElement(headerElement);
         return headerElement;
     }
+
+    public javax.xml.soap.SOAPHeaderElement addHeaderElement(QName name)
+            throws SOAPException {
+        SOAPHeaderElement element = new SOAPHeaderElement(name);
+        addChildElement(element);
+        return element;
+    }
+
+    public javax.xml.soap.SOAPHeaderElement addNotUnderstoodHeaderElement(
+            QName name) throws SOAPException {
+        SOAPHeaderElement element =
+                (SOAPHeaderElement) addHeaderElement(
+                    new QName(soapConstants.getEnvelopeURI(), "NotUnderstood"));
+        element.addAttribute(new QName("", "qname"),
+                createQName(name.getPrefix() + ":" + name.getLocalPart(),
+                            name.getNamespaceURI()).toString());
+        return element;
+    }
+
+    public javax.xml.soap.SOAPHeaderElement addUpgradeHeaderElement(
+            String supported) throws SOAPException {
+        return addUpgradeHeaderElement(new String[] { supported });
+    }
+
+    public javax.xml.soap.SOAPHeaderElement addUpgradeHeaderElement(
+            String[] supported) throws SOAPException {
+        Vector values = new Vector();
+        if (supported != null) {
+            for (int i = 0; i < supported.length; i++) {
+                values.add(supported[i]);
+            }
+        }
+        return addUpgradeHeaderElement(values.iterator());
+    }
+
+    public javax.xml.soap.SOAPHeaderElement addUpgradeHeaderElement(
+            Iterator supported) throws SOAPException {
+        SOAPHeaderElement upgrade =
+                (SOAPHeaderElement) addHeaderElement(
+                    new QName(soapConstants.getEnvelopeURI(), "Upgrade"));
+        while (supported != null && supported.hasNext()) {
+            SOAPElement supportedElement = upgrade.addChildElement(
+                    new QName(soapConstants.getEnvelopeURI(), "SupportedEnvelope"));
+            String value = String.valueOf(supported.next());
+            supportedElement.addAttribute(new QName("", "qname"), value);
+        }
+        return upgrade;
+    }
     
     private Vector findHeaderElements(String actor) {
         ArrayList actors = new ArrayList();

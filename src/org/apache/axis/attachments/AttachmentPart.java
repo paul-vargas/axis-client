@@ -22,6 +22,7 @@ import org.apache.axis.transport.http.HTTPConstants;
 import org.apache.axis.utils.Messages;
 import org.apache.axis.utils.SessionUtils;
 import org.apache.axis.utils.IOUtils;
+import org.apache.axis.encoding.Base64;
 import org.apache.commons.logging.Log;
 
 import javax.activation.DataHandler;
@@ -246,6 +247,70 @@ public class AttachmentPart extends javax.xml.soap.AttachmentPart
             throw new SOAPException(Messages.getMessage("noContent"));
         }
         return datahandler;
+    }
+
+    public InputStream getRawContent() throws SOAPException {
+        try {
+            return getDataHandler().getInputStream();
+        } catch (java.io.IOException e) {
+            throw new SOAPException(e);
+        }
+    }
+
+    public byte[] getRawContentBytes() throws SOAPException {
+        try {
+            InputStream input = getRawContent();
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+            return output.toByteArray();
+        } catch (java.io.IOException e) {
+            throw new SOAPException(e);
+        }
+    }
+
+    public InputStream getBase64Content() throws SOAPException {
+        return new java.io.ByteArrayInputStream(
+                Base64.encode(getRawContentBytes()).getBytes());
+    }
+
+    public void setRawContent(InputStream content, String contentType)
+            throws SOAPException {
+        try {
+            ManagedMemoryDataSource source =
+                    new ManagedMemoryDataSource(
+                            content, ManagedMemoryDataSource.MAX_MEMORY_DISK_CACHED,
+                            contentType, true);
+            setDataHandler(new DataHandler(source));
+        } catch (java.io.IOException e) {
+            throw new SOAPException(e);
+        }
+    }
+
+    public void setRawContentBytes(byte[] content, int offset, int count,
+                                   String contentType) throws SOAPException {
+        setRawContent(new java.io.ByteArrayInputStream(
+                content, offset, count), contentType);
+    }
+
+    public void setBase64Content(InputStream content, String contentType)
+            throws SOAPException {
+        try {
+            ByteArrayOutputStream encoded = new ByteArrayOutputStream();
+            byte[] buffer = new byte[1024];
+            int count;
+            while ((count = content.read(buffer)) != -1) {
+                encoded.write(buffer, 0, count);
+            }
+            byte[] decoded = Base64.decode(
+                    new String(encoded.toByteArray(), "US-ASCII"));
+            setRawContentBytes(decoded, 0, decoded.length, contentType);
+        } catch (java.io.IOException e) {
+            throw new SOAPException(e);
+        }
     }
 
     /**

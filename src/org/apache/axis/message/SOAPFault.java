@@ -345,11 +345,34 @@ public class SOAPFault extends SOAPBodyElement implements javax.xml.soap.SOAPFau
         fault.setFaultCode(qname);
     }
 
+    public void setFaultCode(QName faultCode) throws SOAPException {
+        fault.setFaultCode(faultCode);
+    }
+
     public Name getFaultCodeAsName() {
         QName qname = fault.getFaultCode();
         String uri = qname.getNamespaceURI();
         String local = qname.getLocalPart();
         return new PrefixedQName(uri, local, prefix);
+    }
+
+    public QName getFaultCodeAsQName() {
+        return fault.getFaultCode();
+    }
+
+    public Iterator getFaultSubcodes() {
+        QName[] subcodes = fault.getFaultSubCodes();
+        return subcodes == null
+                ? java.util.Collections.EMPTY_LIST.iterator()
+                : java.util.Arrays.asList(subcodes).iterator();
+    }
+
+    public void removeAllFaultSubcodes() {
+        fault.clearFaultSubCodes();
+    }
+
+    public void appendFaultSubcode(QName subcode) throws SOAPException {
+        fault.addFaultSubCode(subcode);
     }
 
     public void setFaultString(String faultString, Locale locale) throws SOAPException {
@@ -359,6 +382,50 @@ public class SOAPFault extends SOAPBodyElement implements javax.xml.soap.SOAPFau
 
     public Locale getFaultStringLocale() {
         return locale;
+    }
+
+    public boolean hasDetail() {
+        return getDetail() != null;
+    }
+
+    public Iterator getFaultReasonLocales() throws SOAPException {
+        return java.util.Collections.singletonList(
+                locale == null ? Locale.getDefault() : locale).iterator();
+    }
+
+    public Iterator getFaultReasonTexts() throws SOAPException {
+        return java.util.Collections.singletonList(
+                getFaultString()).iterator();
+    }
+
+    public String getFaultReasonText(Locale requestedLocale)
+            throws SOAPException {
+        if (locale == null || requestedLocale == null ||
+            locale.getLanguage().equals(requestedLocale.getLanguage())) {
+            return getFaultString();
+        }
+        return null;
+    }
+
+    public void addFaultReasonText(String text, Locale reasonLocale)
+            throws SOAPException {
+        setFaultString(text, reasonLocale);
+    }
+
+    public String getFaultNode() {
+        return fault.getFaultNode();
+    }
+
+    public void setFaultNode(String node) throws SOAPException {
+        fault.setFaultNode(node);
+    }
+
+    public String getFaultRole() {
+        return fault.getFaultRole();
+    }
+
+    public void setFaultRole(String role) throws SOAPException {
+        fault.setFaultRole(role);
     }
 
     /**

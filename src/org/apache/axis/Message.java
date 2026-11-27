@@ -667,6 +667,25 @@ public class Message extends javax.xml.soap.SOAPMessage
         mAttachments.removeAllAttachments();
     }
 
+    public void removeAttachments(javax.xml.soap.MimeHeaders headers) {
+        if (mAttachments == null) {
+            return;
+        }
+        Iterator matches = mAttachments.getAttachments(headers);
+        java.util.Vector references = new java.util.Vector();
+        while (matches.hasNext()) {
+            Part part = (Part) matches.next();
+            references.add(part.getContentId());
+        }
+        for (int i = 0; i < references.size(); i++) {
+            try {
+                mAttachments.removeAttachmentPart((String) references.get(i));
+            } catch (AxisFault e) {
+                log.error(Messages.getMessage("exception00"), e);
+            }
+        }
+    }
+
     /**
      * Gets a count of the number of attachments in this
      * message. This count does not include the SOAP part.
@@ -708,6 +727,24 @@ public class Message extends javax.xml.soap.SOAPMessage
      */
     public Iterator getAttachments(javax.xml.soap.MimeHeaders headers){
         return mAttachments.getAttachments(headers);
+    }
+
+    public javax.xml.soap.AttachmentPart getAttachment(
+            javax.xml.soap.SOAPElement referenceElement)
+            throws SOAPException {
+        if (referenceElement == null || mAttachments == null) {
+            return null;
+        }
+        String reference = referenceElement.getAttribute("href");
+        if (reference == null || reference.length() == 0) {
+            reference = referenceElement.getAttribute("src");
+        }
+        try {
+            return (javax.xml.soap.AttachmentPart)
+                    mAttachments.getAttachmentByReference(reference);
+        } catch (AxisFault e) {
+            throw new SOAPException(e);
+        }
     }
 
     /**

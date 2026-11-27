@@ -19,6 +19,7 @@ package org.apache.axis.message;
 import javax.xml.soap.DetailEntry;
 import javax.xml.soap.Name;
 import javax.xml.soap.SOAPException;
+import javax.xml.namespace.QName;
 import java.util.Iterator;
 
 /**
@@ -40,6 +41,16 @@ public class Detail extends SOAPFaultElement implements javax.xml.soap.Detail {
      */
     public DetailEntry addDetailEntry(Name name) throws SOAPException {
         org.apache.axis.message.DetailEntry entry = new org.apache.axis.message.DetailEntry(name);
+        addChildElement(entry);
+        return entry;
+    }
+
+    public DetailEntry addDetailEntry(QName name) throws SOAPException {
+        org.apache.axis.message.DetailEntry entry =
+                new org.apache.axis.message.DetailEntry(
+                    new PrefixedQName(name.getNamespaceURI(),
+                                      name.getLocalPart(),
+                                      name.getPrefix()));
         addChildElement(entry);
         return entry;
     }
