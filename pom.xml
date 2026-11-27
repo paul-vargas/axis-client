@@ -39,14 +39,9 @@
       <version>1.5.1</version>
     </dependency>
     <dependency>
-      <groupId>commons-discovery</groupId>
-      <artifactId>commons-discovery</artifactId>
-      <version>0.2</version>
-    </dependency>
-    <dependency>
-      <groupId>commons-logging</groupId>
-      <artifactId>commons-logging</artifactId>
-      <version>1.0.4</version>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>1.7.36</version>
     </dependency>
     <dependency>
       <groupId>javax.activation</groupId>
@@ -62,16 +57,22 @@
 
   <build>
     <finalName>axis</finalName>
-    <sourceDirectory>${project.basedir}/src</sourceDirectory>
     <resources>
       <resource>
-        <directory>${project.basedir}/src</directory>
+        <directory>src/main/resources</directory>
         <filtering>true</filtering>
         <includes>
-          <include>simplelog.properties</include>
-          <include>org/apache/axis/**/*.wsdd</include>
-          <include>org/apache/axis/**/*.properties</include>
+          <include>org/apache/axis/i18n/resource.properties</include>
+          <include>org/apache/axis/i18n/resource_ja.properties</include>
         </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>org/apache/axis/i18n/resource.properties</exclude>
+          <exclude>org/apache/axis/i18n/resource_ja.properties</exclude>
+        </excludes>
       </resource>
     </resources>
     <plugins>
