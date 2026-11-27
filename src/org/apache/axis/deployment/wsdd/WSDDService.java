@@ -40,7 +40,6 @@ import org.apache.axis.encoding.ser.BaseDeserializerFactory;
 import org.apache.axis.encoding.ser.BaseSerializerFactory;
 import org.apache.axis.handlers.HandlerInfoChainFactory;
 import org.apache.axis.handlers.soap.SOAPService;
-import org.apache.axis.providers.java.JavaProvider;
 import org.apache.axis.utils.Messages;
 import org.apache.axis.utils.XMLUtils;
 import org.w3c.dom.Element;
@@ -275,7 +274,7 @@ public class WSDDService
         desc.setTypeMappingRegistry(tmr);
         desc.setTypeMapping(getTypeMapping(desc.getUse().getEncoding()));
 
-        String allowedMethods = getParameter(JavaProvider.OPTION_ALLOWEDMETHODS);
+        String allowedMethods = getParameter("allowedMethods");
         if (allowedMethods != null && !"*".equals(allowedMethods)) {
             ArrayList methodList = new ArrayList();
             StringTokenizer tokenizer = new StringTokenizer(allowedMethods, " ,");
@@ -433,16 +432,8 @@ public class WSDDService
         Handler providerHandler = null;
 
         if (providerQName != null) {
-            try {
-                providerHandler = WSDDProvider.getInstance(providerQName,
-                                                           this,
-                                                           registry);
-            } catch (Exception e) {
-                throw new ConfigurationException(e);
-            }
-            if (providerHandler == null)
-                throw new WSDDException(
-                          Messages.getMessage("couldntConstructProvider00"));
+            throw new WSDDException(
+                    "Service providers are unavailable in the client-only build");
         }
 
         Handler respHandler = null;

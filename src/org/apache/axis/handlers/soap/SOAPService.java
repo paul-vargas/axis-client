@@ -35,7 +35,6 @@ import org.apache.axis.handlers.HandlerChainImpl;
 import org.apache.axis.handlers.HandlerInfoChainFactory;
 import org.apache.axis.message.SOAPEnvelope;
 import org.apache.axis.message.SOAPFault;
-import org.apache.axis.providers.BasicProvider;
 import org.apache.axis.session.Session;
 import org.apache.axis.utils.LockableHashtable;
 import org.apache.axis.utils.Messages;
@@ -276,15 +275,6 @@ public class SOAPService extends SimpleTargetedChain
             throws AxisFault {
 
         if (!serviceDescription.isInitialized()) {
-
-            // Let the provider do the work of filling in the service
-            // descriptor.  This is so that it can decide itself how best
-            // to map the Operations.  In the future, we may want to support
-            // providers which don't strictly map to Java class backends
-            // (BSFProvider, etc.), and as such we hand off here.
-            if (pivotHandler instanceof BasicProvider) {
-                ((BasicProvider)pivotHandler).initServiceDesc(this, msgContext);
-            }
 
         }
 

@@ -20,7 +20,6 @@ import org.apache.axis.EngineConfiguration;
 import org.apache.axis.Handler;
 import org.apache.axis.components.logger.LogFactory;
 import org.apache.axis.encoding.SerializationContext;
-import org.apache.axis.providers.java.JavaProvider;
 import org.apache.axis.utils.ClassUtils;
 import org.apache.axis.utils.JavaUtils;
 import org.apache.axis.utils.LockableHashtable;
@@ -100,7 +99,7 @@ public abstract class WSDDDeployableItem
         // Figure out our scope - right now if a non-recognized scope
         // attribute appears, we will ignore it and use the default
         // scope.  Is this right, or should we throw an error?
-        String scopeStr = e.getAttribute(JavaProvider.OPTION_SCOPE);
+        String scopeStr = e.getAttribute("scope");
         if (scopeStr != null) {
             for (int i = 0; i < scopeStrings.length; i++) {
                 if (scopeStr.equals(scopeStrings[i])) {

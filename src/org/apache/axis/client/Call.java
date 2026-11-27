@@ -1960,10 +1960,6 @@ public class Call implements javax.xml.rpc.Call {
     public static synchronized void initialize() {
         addTransportPackage("org.apache.axis.transport");
 
-        setTransportForProtocol("java",
-                org.apache.axis.transport.java.JavaTransport.class);
-        setTransportForProtocol("local",
-                org.apache.axis.transport.local.LocalTransport.class);
         setTransportForProtocol("http", HTTPTransport.class);
         setTransportForProtocol("https", HTTPTransport.class);
     }

@@ -110,6 +110,6 @@ public class EngineConfigurationFactoryDefault
      * @return a server EngineConfiguration
      */
     public EngineConfiguration getServerEngineConfig() {
-        return new FileProvider(serverConfigFile);
+        return null;
     }
 }

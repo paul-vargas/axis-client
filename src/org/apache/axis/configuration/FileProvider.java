@@ -16,14 +16,9 @@
 
 package org.apache.axis.configuration;
 
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.InputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
 import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.List;
@@ -40,12 +35,10 @@ import org.apache.axis.deployment.wsdd.WSDDDocument;
 import org.apache.axis.deployment.wsdd.WSDDGlobalConfiguration;
 import org.apache.axis.encoding.TypeMappingRegistry;
 import org.apache.axis.handlers.soap.SOAPService;
-import org.apache.axis.utils.Admin;
 import org.apache.axis.utils.ClassUtils;
 import org.apache.axis.utils.Messages;
 import org.apache.axis.utils.XMLUtils;
 import org.apache.commons.logging.Log;
-import org.w3c.dom.Document;
 
 /**
  * A simple ConfigurationProvider that uses the Admin class to read +
@@ -196,19 +189,8 @@ public class FileProvider implements WSDDEngineConfiguration {
      */
     public void writeEngineConfig(AxisEngine engine)
         throws ConfigurationException {
-        if (!readOnly) {
-            try {
-                Document doc = Admin.listConfig(engine);
-                Writer osWriter = new OutputStreamWriter(
-                        new FileOutputStream(configFile),XMLUtils.getEncoding());
-                PrintWriter writer = new PrintWriter(new BufferedWriter(osWriter));
-                XMLUtils.DocumentToWriter(doc, writer);
-                writer.println();
-                writer.close();
-            } catch (Exception e) {
-                throw new ConfigurationException(e);
-            }
-        }
+        throw new ConfigurationException(
+                "Writing server configuration is unavailable in the client-only build");
     }
 
     /**
