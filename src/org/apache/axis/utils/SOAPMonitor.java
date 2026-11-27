@@ -2887,10 +2887,7 @@ public class SOAPMonitor extends JFrame implements ActionListener, ChangeListene
             final String title = "Deployment status";
             final String deploy = "<deployment name=\"SOAPMonitor\""
               + " xmlns=\"http://xml.apache.org/axis/wsdd/\""
-              + " xmlns:java=\"http://xml.apache.org/axis/wsdd/providers/java\">\n"
-              + " <handler name=\"soapmonitor\""
-              + " type=\"java:org.apache.axis.handlers.SOAPMonitorHandler\" />\n"
-              + " </deployment>";
+              + " xmlns:java=\"http://xml.apache.org/axis/wsdd/providers/java\"/>\n";
 
             // Create a new wsdd document
             try {

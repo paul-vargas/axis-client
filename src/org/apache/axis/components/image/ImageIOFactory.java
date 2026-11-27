@@ -35,12 +35,10 @@ public class ImageIOFactory {
 
         // If the imageIO is not configured look for the following:
         // 1.  Try the JDK 1.4 classes
-        // 2.  Try the JIMI classes
-        // 3.  If all else fails, try the JDK 1.3 classes
+        // 2.  If all else fails, try the JDK 1.3 classes
         AxisProperties.setClassDefaults(ImageIO.class,
                                         new String [] {
                                              "org.apache.axis.components.image.MerlinIO",
-                                             "org.apache.axis.components.image.JimiIO",
                                              "org.apache.axis.components.image.JDK13IO",
                                         });
     }
@@ -49,8 +47,7 @@ public class ImageIOFactory {
      * Get the ImageIO implementation.  This method follows a precedence:
      * 1.  Use the class defined by the System property axis.ImageIO.
      * 2.  If that isn't set, try instantiating MerlinIO, the JDK 1.4 ImageIO implementation.
-     * 3.  If that fails try JimiIO, the JIMI ImageIO implementation.
-     * 4.  If that fails, instantiate the limited JDK13IO implementation.
+     * 3.  If that fails, instantiate the limited JDK13IO implementation.
      */
     public static ImageIO getImageIO() {
         ImageIO imageIO = (ImageIO)AxisProperties.newInstance(ImageIO.class);

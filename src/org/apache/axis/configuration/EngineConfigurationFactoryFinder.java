@@ -61,11 +61,9 @@ public class EngineConfigurationFactoryFinder
                 EngineConfigurationFactory.class,
                 EngineConfigurationFactory.SYSTEM_PROPERTY_NAME);
 
-        AxisProperties.setClassDefaults(EngineConfigurationFactory.class,
-                            new String[] {
-                                "org.apache.axis.configuration.EngineConfigurationFactoryServlet",
-                                "org.apache.axis.configuration.EngineConfigurationFactoryDefault",
-                                });
+        AxisProperties.setClassDefault(
+                EngineConfigurationFactory.class,
+                "org.apache.axis.configuration.EngineConfigurationFactoryDefault");
     }
 
     private EngineConfigurationFactoryFinder() {
@@ -89,7 +87,6 @@ public class EngineConfigurationFactoryFinder
      *     (i.e. it knows what to do with the 'real' type)
      *   - it can find it's configuration information
      * - Return first non-null factory found.
-     * - Try EngineConfigurationFactoryServlet.newFactory(obj)
      * - Try EngineConfigurationFactoryDefault.newFactory(obj)
      * - If zero found (all return null), throw exception
      *
