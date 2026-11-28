@@ -200,6 +200,12 @@ public class JavaBeanWriter extends JavaClassWriter {
 
         this.pw = pw;
 
+        pw.println("    /**");
+        pw.println("     * Serialization compatibility identifier.");
+        pw.println("     */");
+        pw.println("    private static final long serialVersionUID = 1L;");
+        pw.println();
+
         // Populate Names Vector with the names and types of the members.
         // The write methods use the names vector whenever they need to get
         // a member name or type. Moved to implements callback in order
@@ -353,6 +359,7 @@ public class JavaBeanWriter extends JavaClassWriter {
                 if (attr.getOptional()) {
                     typeName = Utils.getWrapperType(typeName);
                 }
+                typeName = parameterizeCollectionType(attr.getType(), typeName);
 
                 // Make sure the property name is not reserved.
                 variableName = JavaUtils.getUniqueValue(
@@ -464,7 +471,55 @@ public class JavaBeanWriter extends JavaClassWriter {
                      */
             typeName = Utils.getWrapperType(typeName);
         }
+        return parameterizeCollectionType(elem.getType(), typeName);
+    }
+
+    private String parameterizeCollectionType(TypeEntry type,
+                                               String typeName) {
+        if (typeName == null || typeName.indexOf('<') >= 0) {
+            return typeName;
+        }
+
+        if ("java.util.HashMap".equals(typeName)
+                || "java.util.Hashtable".equals(typeName)
+                || "java.util.Map".equals(typeName)) {
+            return typeName
+                    + "<java.lang.Object,java.lang.Object>";
+        }
+
+        if ("java.util.Vector".equals(typeName)
+                || "java.util.ArrayList".equals(typeName)
+                || "java.util.List".equals(typeName)) {
+            String elementType = getCollectionElementType(type);
+            return typeName + "<" + elementType + ">";
+        }
+
         return typeName;
+    }
+
+    private String getCollectionElementType(TypeEntry type) {
+        if (type == null) {
+            return "java.lang.Object";
+        }
+
+        TypeEntry element = type.getRefType();
+        if (element == null && type.getComponentType() != null) {
+            element = emitter.getSymbolTable().getType(type.getComponentType());
+        }
+        if (element == null) {
+            return "java.lang.Object";
+        }
+
+        String elementType = element.getName();
+        if (elementType == null
+                || elementType.length() == 0
+                || elementType.indexOf('[') >= 0
+                || elementType.startsWith("?")) {
+            return "java.lang.Object";
+        }
+
+        String wrapper = JavaUtils.getWrapper(elementType);
+        return wrapper == null ? elementType : wrapper;
     }
 
     /**
@@ -1211,7 +1266,6 @@ public class JavaBeanWriter extends JavaClassWriter {
                 + ")) return false;");
         pw.println("        " + className + " other = (" + className
                 + ") obj;");
-        pw.println("        if (obj == null) return false;");
         pw.println("        if (this == obj) return true;");
 
         // Have we been here before ? return true if yes otherwise false
@@ -1254,20 +1308,25 @@ public class JavaBeanWriter extends JavaClassWriter {
                         || variableType.equals("double")
                         || variableType.equals("boolean")
                         || variableType.equals("byte")) {
-                    pw.print("            this." + variable + " == other."
-                            + get + Utils.capitalizeFirstChar(variable)
-                            + "()");
+                    if (variableType.equals("float")) {
+                        pw.print("            java.lang.Float.compare(this."
+                                + variable + ", other."
+                                + get + Utils.capitalizeFirstChar(variable)
+                                + "()) == 0");
+                    } else if (variableType.equals("double")) {
+                        pw.print("            java.lang.Double.compare(this."
+                                + variable + ", other."
+                                + get + Utils.capitalizeFirstChar(variable)
+                                + "()) == 0");
+                    } else {
+                        pw.print("            this." + variable + " == other."
+                                + get + Utils.capitalizeFirstChar(variable)
+                                + "()");
+                    }
                 } else if (variableType.indexOf("[") >= 0) {
-
-                    // Use java.util.Arrays.equals to compare arrays.
-                    pw.println("            ((this." + variable
-                            + "==null && other." + get
-                            + Utils.capitalizeFirstChar(variable)
-                            + "()==null) || ");
-                    pw.println("             (this." + variable + "!=null &&");
-                    pw.print("              java.util.Arrays.equals(this."
+                    pw.print("            java.util.Objects.deepEquals(this."
                             + variable + ", other." + get
-                            + Utils.capitalizeFirstChar(variable) + "())))");
+                            + Utils.capitalizeFirstChar(variable) + "())");
                 } else {
                     pw.println("            ((this." + variable
                             + "==null && other." + get
@@ -1318,7 +1377,7 @@ public class JavaBeanWriter extends JavaClassWriter {
 
         if (isUnion()) {
             pw.println("        if (this._value != null) {");
-            pw.println("            _hashCode += this._value.hashCode();");
+            pw.println("            _hashCode = 31 * _hashCode + this._value.hashCode();");
             pw.println("        }");
         }
 
@@ -1333,54 +1392,30 @@ public class JavaBeanWriter extends JavaClassWriter {
 
             if (variableType.equals("int") || variableType.equals("short")
                     || variableType.equals("byte")) {
-                pw.println("        _hashCode += " + get
+                pw.println("        _hashCode = 31 * _hashCode + " + get
                         + Utils.capitalizeFirstChar(variable) + "();");
             } else if (variableType.equals("boolean")) {
-                pw.println("        _hashCode += (" + get
-                        + Utils.capitalizeFirstChar(variable)
-                        + "() ? Boolean.TRUE : Boolean.FALSE).hashCode();");
-            } else if (variableType.equals("long")) {
-                pw.println("        _hashCode += new Long(" + get
-                        + Utils.capitalizeFirstChar(variable)
-                        + "()).hashCode();");
-            } else if (variableType.equals("float")) {
-                pw.println("        _hashCode += new Float(" + get
-                        + Utils.capitalizeFirstChar(variable)
-                        + "()).hashCode();");
-            } else if (variableType.equals("double")) {
-                pw.println("        _hashCode += new Double(" + get
-                        + Utils.capitalizeFirstChar(variable)
-                        + "()).hashCode();");
-            } else if (variableType.indexOf("[") >= 0) {
-
-                // The hashCode calculation for arrays is complicated.
-                // Wish there was a hashCode method in java.utils.Arrays !
-                // Get the hashCode for each element of the array which is not an array.
-                pw.println("        if (" + get
-                        + Utils.capitalizeFirstChar(variable)
-                        + "() != null) {");
-                pw.println("            for (int i=0;");
-                pw.println(
-                        "                 i<java.lang.reflect.Array.getLength("
+                pw.println("        _hashCode = 31 * _hashCode + java.lang.Boolean.hashCode("
                         + get + Utils.capitalizeFirstChar(variable) + "());");
-                pw.println("                 i++) {");
-                pw.println(
-                        "                java.lang.Object obj = java.lang.reflect.Array.get("
-                        + get + Utils.capitalizeFirstChar(variable) + "(), i);");
-                pw.println("                if (obj != null &&");
-                pw.println("                    !obj.getClass().isArray()) {");
-                pw.println("                    _hashCode += obj.hashCode();");
-                pw.println("                }");
-                pw.println("            }");
-                pw.println("        }");
+            } else if (variableType.equals("long")) {
+                pw.println("        _hashCode = 31 * _hashCode + java.lang.Long.hashCode(" + get
+                        + Utils.capitalizeFirstChar(variable)
+                        + "());");
+            } else if (variableType.equals("float")) {
+                pw.println("        _hashCode = 31 * _hashCode + java.lang.Float.hashCode(" + get
+                        + Utils.capitalizeFirstChar(variable)
+                        + "());");
+            } else if (variableType.equals("double")) {
+                pw.println("        _hashCode = 31 * _hashCode + java.lang.Double.hashCode(" + get
+                        + Utils.capitalizeFirstChar(variable)
+                        + "());");
+            } else if (variableType.indexOf("[") >= 0) {
+                pw.println("        _hashCode = 31 * _hashCode + java.util.Arrays.deepHashCode(");
+                pw.println("                new java.lang.Object[] { "
+                        + get + Utils.capitalizeFirstChar(variable) + "() });");
             } else {
-                pw.println("        if (" + get
-                        + Utils.capitalizeFirstChar(variable)
-                        + "() != null) {");
-                pw.println("            _hashCode += " + get
-                        + Utils.capitalizeFirstChar(variable)
-                        + "().hashCode();");
-                pw.println("        }");
+                pw.println("        _hashCode = 31 * _hashCode + java.util.Objects.hashCode("
+                        + get + Utils.capitalizeFirstChar(variable) + "());");
             }
         }
 
