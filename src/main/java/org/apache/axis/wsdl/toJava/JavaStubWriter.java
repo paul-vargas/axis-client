@@ -160,18 +160,49 @@ public class JavaStubWriter extends JavaClassWriter {
 
         if ((types.size() > 0) || hasMIME) {
             pw.println(
-                    "    private java.util.Vector cachedSerClasses = new java.util.Vector();");
+                    "    private final java.util.List<TypeMappingEntry> typeMappings =");
             pw.println(
-                    "    private java.util.Vector cachedSerQNames = new java.util.Vector();");
-            pw.println(
-                    "    private java.util.Vector cachedSerFactories = new java.util.Vector();");
-            pw.println(
-                    "    private java.util.Vector cachedDeserFactories = new java.util.Vector();");
+                    "            new java.util.ArrayList<>();");
+            pw.println();
+            pw.println("    /** Type-mapping metadata registered on a Call. */");
+            pw.println("    private static final class TypeMappingEntry {");
+            pw.println("        private final Class<?> javaType;");
+            pw.println("        private final javax.xml.namespace.QName xmlType;");
+            pw.println("        private final Object serializerFactory;");
+            pw.println("        private final Object deserializerFactory;");
+            pw.println();
+            pw.println("        /** Creates one immutable type-mapping entry. */");
+            pw.println("        private TypeMappingEntry(");
+            pw.println("                Class<?> javaType,");
+            pw.println("                javax.xml.namespace.QName xmlType,");
+            pw.println("                Object serializerFactory,");
+            pw.println("                Object deserializerFactory) {");
+            pw.println("            this.javaType = javaType;");
+            pw.println("            this.xmlType = xmlType;");
+            pw.println("            this.serializerFactory = serializerFactory;");
+            pw.println("            this.deserializerFactory = deserializerFactory;");
+            pw.println("        }");
+            pw.println();
+            pw.println("        /** Registers this entry with the supplied call. */");
+            pw.println("        private void register(org.apache.axis.client.Call call) {");
+            pw.println("            if (serializerFactory instanceof Class) {");
+            pw.println("                call.registerTypeMapping(");
+            pw.println("                        javaType, xmlType,");
+            pw.println("                        (Class<?>) serializerFactory,");
+            pw.println("                        (Class<?>) deserializerFactory, false);");
+            pw.println("            } else if (serializerFactory instanceof");
+            pw.println("                    javax.xml.rpc.encoding.SerializerFactory) {");
+            pw.println("                call.registerTypeMapping(");
+            pw.println("                        javaType, xmlType,");
+            pw.println("                        (org.apache.axis.encoding.SerializerFactory)");
+            pw.println("                                serializerFactory,");
+            pw.println("                        (org.apache.axis.encoding.DeserializerFactory)");
+            pw.println("                                deserializerFactory, false);");
+            pw.println("            }");
+            pw.println("        }");
+            pw.println("    }");
         }
 
-        pw.println();
-        pw.println(
-                "    static org.apache.axis.description.OperationDesc [] _operations;");
         pw.println();
         writeOperationMap(pw);
         pw.println();
@@ -359,43 +390,9 @@ public class JavaStubWriter extends JavaClassWriter {
             }
 
             pw.println(
-                    "                    for (int i = 0; i < cachedSerFactories.size(); ++i) {");
+                    "                    for (TypeMappingEntry mapping : typeMappings) {");
             pw.println(
-                    "                        java.lang.Class cls = (java.lang.Class) cachedSerClasses.get(i);");
-            pw.println(
-                    "                        javax.xml.namespace.QName qName =");
-            pw.println(
-                    "                                (javax.xml.namespace.QName) cachedSerQNames.get(i);");
-            pw.println(
-                    "                        java.lang.Object x = cachedSerFactories.get(i);");
-            pw.println(
-                    "                        if (x instanceof Class) {");
-            pw.println(
-                    "                            java.lang.Class sf = (java.lang.Class)");
-            pw.println(
-                    "                                 cachedSerFactories.get(i);");
-            pw.println(
-                    "                            java.lang.Class df = (java.lang.Class)");
-            pw.println(
-                    "                                 cachedDeserFactories.get(i);");
-            pw.println(
-                    "                            _call.registerTypeMapping(cls, qName, sf, df, false);");
-
-            pw.println("                        }");
-            pw.println(
-                    "                        else if (x instanceof javax.xml.rpc.encoding.SerializerFactory) {");
-            pw.println(
-                    "                            org.apache.axis.encoding.SerializerFactory sf = (org.apache.axis.encoding.SerializerFactory)");
-            pw.println(
-                    "                                 cachedSerFactories.get(i);");
-            pw.println(
-                    "                            org.apache.axis.encoding.DeserializerFactory df = (org.apache.axis.encoding.DeserializerFactory)");
-            pw.println(
-                    "                                 cachedDeserFactories.get(i);");
-            pw.println(
-                    "                            _call.registerTypeMapping(cls, qName, sf, df, false);");
-
-            pw.println("                        }");
+                    "                        mapping.register(_call);");
             pw.println("                    }");
             pw.println("                }");
             pw.println("            }");
@@ -408,6 +405,9 @@ public class JavaStubWriter extends JavaClassWriter {
                 + Messages.getMessage("badCall01") + "\", _t);");
         pw.println("        }");
         pw.println("    }");
+        pw.println();
+
+        writeCallHelpers(pw);
         pw.println();
 
         List operations = binding.getBindingOperations();
@@ -467,6 +467,77 @@ public class JavaStubWriter extends JavaClassWriter {
             }
         }
     }    // writeFileBody
+
+    protected void writeCallHelpers(PrintWriter pw) {
+        pw.println("    /** Holds a call and the response it produced. */");
+        pw.println("    private static final class InvocationResult {");
+        pw.println("        private final org.apache.axis.client.Call call;");
+        pw.println("        private final Object response;");
+        pw.println();
+        pw.println("        /** Creates an invocation result. */");
+        pw.println("        private InvocationResult(");
+        pw.println("                org.apache.axis.client.Call call, Object response) {");
+        pw.println("            this.call = call;");
+        pw.println("            this.response = response;");
+        pw.println("        }");
+        pw.println("    }");
+        pw.println();
+        pw.println("    /**");
+        pw.println("     * Configures a fresh Call from operation metadata.");
+        pw.println("     * @param operation operation metadata");
+        pw.println("     * @return configured call");
+        pw.println("     * @throws java.rmi.RemoteException if the call cannot be created");
+        pw.println("     */");
+        pw.println("    private org.apache.axis.client.Call prepareCall(");
+        pw.println("            OperationEntry operation) throws java.rmi.RemoteException {");
+        pw.println("        if (super.cachedEndpoint == null)");
+        pw.println("            throw new org.apache.axis.NoEndPointException();");
+        pw.println("        org.apache.axis.client.Call call = createCall();");
+        pw.println("        call.setOperation(operation.descriptor);");
+        pw.println("        if (operation.soapAction != null) {");
+        pw.println("            call.setUseSOAPAction(true);");
+        pw.println("            call.setSOAPActionURI(operation.soapAction);");
+        pw.println("        }");
+        pw.println("        if (operation.literal) {");
+        pw.println("            call.setEncodingStyle(null);");
+        pw.println("            call.setProperty(org.apache.axis.client.Call.SEND_TYPE_ATTR,");
+        pw.println("                    Boolean.FALSE);");
+        pw.println("        }");
+        pw.println("        if (operation.literal || operation.attachments) {");
+        pw.println("            call.setProperty(org.apache.axis.AxisEngine.PROP_DOMULTIREFS,");
+        pw.println("                    Boolean.FALSE);");
+        pw.println("        }");
+        pw.println("        if (operation.soapVersion != null)");
+        pw.println("            call.setSOAPVersion(operation.soapVersion);");
+        pw.println("        if (operation.operationName != null)");
+        pw.println("            call.setOperationName(operation.operationName);");
+        pw.println("        setRequestHeaders(call);");
+        pw.println("        setAttachments(call);");
+        pw.println("        if (operation.dime) {");
+        pw.println("            call.setProperty(");
+        pw.println("                    call.ATTACHMENT_ENCAPSULATION_FORMAT,");
+        pw.println("                    call.ATTACHMENT_ENCAPSULATION_FORMAT_DIME);");
+        pw.println("        }");
+        pw.println("        return call;");
+        pw.println("    }");
+        pw.println();
+        pw.println("    /** Invokes a request/response operation. */");
+        pw.println("    private InvocationResult invoke(OperationEntry operation,");
+        pw.println("            Object[] arguments) throws java.rmi.RemoteException {");
+        pw.println("        org.apache.axis.client.Call call = prepareCall(operation);");
+        pw.println("        Object response = call.invoke(arguments);");
+        pw.println("        if (response instanceof java.rmi.RemoteException)");
+        pw.println("            throw (java.rmi.RemoteException) response;");
+        pw.println("        extractAttachments(call);");
+        pw.println("        return new InvocationResult(call, response);");
+        pw.println("    }");
+        pw.println();
+        pw.println("    /** Invokes a one-way operation. */");
+        pw.println("    private void invokeOneWay(OperationEntry operation,");
+        pw.println("            Object[] arguments) throws java.rmi.RemoteException {");
+        pw.println("        prepareCall(operation).invokeOneWay(arguments);");
+        pw.println("    }");
+    }
 
     /**
      * Compute the number of addBindings methods we need to generate for the
@@ -532,30 +603,37 @@ public class JavaStubWriter extends JavaClassWriter {
 
         List operations = binding.getBindingOperations();
 
-        pw.println("    static {");
+        writeOperationHelpers(pw);
+        pw.println();
         pw.println(
-                "        _operations = new org.apache.axis.description.OperationDesc["
+                "    private static final OperationEntry[] OPERATIONS = buildOperations();");
+        pw.println();
+        pw.println("    /** Builds the immutable operation metadata array. */");
+        pw.println("    private static OperationEntry[] buildOperations() {");
+        pw.println("        OperationEntry[] operations = new OperationEntry["
                 + operations.size() + "];");
 
         for (int j = 0, k = 0; j < operations.size(); ++j) {
             if ((j % OPERDESC_PER_BLOCK) == 0) {
                 k++;
 
-                pw.println("        _initOperationDesc" + k + "();");
+                pw.println("        _initOperationDesc" + k + "(operations);");
             }
         }
+
+        pw.println("        return operations;");
 
         for (int i = 0, k = 0; i < operations.size(); ++i) {
             if ((i % OPERDESC_PER_BLOCK) == 0) {
                 k++;
 
-                pw.println("    }\n");
+                pw.println("    }");
+                pw.println();
+                pw.println("    /** Initializes one operation metadata block. */");
                 pw.println("    private static void _initOperationDesc" + k
-                        + "(){");
+                        + "(OperationEntry[] operations) {");
                 pw.println(
-                        "        org.apache.axis.description.OperationDesc oper;");
-                pw.println(
-                        "        org.apache.axis.description.ParameterDesc param;");
+                        "        OperationBuilder builder;");
             }
 
             BindingOperation operation = (BindingOperation) operations.get(i);
@@ -564,6 +642,7 @@ public class JavaStubWriter extends JavaClassWriter {
 
             // Get the soapAction from the <soap:operation>
             String opStyle = null;
+            String soapAction = "";
             Iterator operationExtensibilityIterator =
                     operation.getExtensibilityElements().iterator();
 
@@ -571,7 +650,9 @@ public class JavaStubWriter extends JavaClassWriter {
                 Object obj = operationExtensibilityIterator.next();
 
                 if (obj instanceof SOAPOperation) {
-                    opStyle = ((SOAPOperation) obj).getStyle();
+                    SOAPOperation soapOperation = (SOAPOperation) obj;
+                    opStyle = soapOperation.getStyle();
+                    soapAction = soapOperation.getSoapActionURI();
 
                     break;
                 } else if (obj instanceof UnknownExtensibilityElement) {
@@ -601,12 +682,9 @@ public class JavaStubWriter extends JavaClassWriter {
             }
 
             String operName = operation.getName();
-            String indent = "        ";
 
-            pw.println(
-                    indent
-                    + "oper = new org.apache.axis.description.OperationDesc();");
-            pw.println(indent + "oper.setName(\"" + operName + "\");");
+            pw.println("        builder = new OperationBuilder(\"" + operName
+                    + "\");");
 
             // loop over paramters and set up in/out params
             for (int j = 0; j < parameters.list.size(); ++j) {
@@ -624,34 +702,27 @@ public class JavaStubWriter extends JavaClassWriter {
                     }
 
                 // Get the text representing newing a QName for the name and type
-                String paramNameText = Utils.getNewQNameWithLastLocalPart(p.getQName());
-                String paramTypeText = Utils.getNewQName(paramType);
+                String paramNameText =
+                        getStubQNameWithLastLocalPart(p.getQName());
+                String paramTypeText = getStubQName(paramType);
 
                 // Generate the addParameter call with the
                 // name qname, typeQName, optional javaType, and mode
                 boolean isInHeader = p.isInHeader();
                 boolean isOutHeader = p.isOutHeader();
 
-                pw.println("        param = new org.apache.axis.description.ParameterDesc(" +
-                           paramNameText + ", " +
-                           modeStrings[p.getMode()] + ", " +
-                           paramTypeText + ", " +
-                           javaType +
-                           isInHeader + ", " + isOutHeader + ");");
-
                 QName itemQName = Utils.getItemQName(p.getType());
-                if (itemQName != null) {
-                    pw.println("        param.setItemQName(" +
-                               Utils.getNewQName(itemQName) + ");");
-                }
-
-                if (p.isOmittable())
-                    pw.println("        param.setOmittable(true);");
-
-                if (p.isNillable())
-                    pw.println("        param.setNillable(true);");
-
-                pw.println("        oper.addParameter(param);");
+                pw.println("        builder.parameter(");
+                pw.println("                " + paramNameText + ",");
+                pw.println("                " + modeStrings[p.getMode()] + ",");
+                pw.println("                " + paramTypeText + ",");
+                pw.println("                " + javaType
+                        + isInHeader + ", " + isOutHeader + ",");
+                pw.println("                " + p.isOmittable() + ", "
+                        + p.isNillable() + ", "
+                        + (itemQName == null
+                                ? "null"
+                                : getStubQName(itemQName)) + ");");
             }
 
             // set output type
@@ -670,31 +741,25 @@ public class JavaStubWriter extends JavaClassWriter {
                     javaType += ".class";
                 }
 
-                pw.println("        oper.setReturnType("
-                        + Utils.getNewQName(returnType) + ");");
-                pw.println("        oper.setReturnClass(" + javaType + ");");
-
                 QName returnQName = returnParam.getQName();
-
-                if (returnQName != null) {
-                    pw.println("        oper.setReturnQName("
-                            + Utils.getNewQNameWithLastLocalPart(returnQName) + ");");
-                }
-
-                if (returnParam.isOutHeader()) {
-                    pw.println("        oper.setReturnHeader(true);");
-                }
-
                 QName itemQName = Utils.getItemQName(returnParam.getType());
-                if (itemQName != null) {
-                    pw.println("        param = oper.getReturnParamDesc();");
-                    pw.println("        param.setItemQName(" +
-                               Utils.getNewQName(itemQName) + ");");
-                }
+                pw.println("        builder.result(");
+                pw.println("                "
+                        + (returnQName == null
+                                ? "null"
+                                : getStubQNameWithLastLocalPart(returnQName))
+                        + ",");
+                pw.println("                "
+                        + getStubQName(returnType) + ",");
+                pw.println("                "
+                        + (javaType.length() == 0 ? "null" : javaType)
+                        + ", " + returnParam.isOutHeader() + ", "
+                        + (itemQName == null
+                                ? "null"
+                                : getStubQName(itemQName)) + ");");
 
             } else {
-                pw.println(
-                        "        oper.setReturnType(org.apache.axis.encoding.XMLType.AXIS_VOID);");
+                pw.println("        builder.voidResult();");
             }
 
             boolean hasMIME = Utils.hasMIME(bEntry, operation);
@@ -706,17 +771,192 @@ public class JavaStubWriter extends JavaClassWriter {
             }
 
             if (!hasMIME) {
-                pw.println("        oper.setStyle(" + styles.get(style) + ");");
-                pw.println("        oper.setUse(" + uses.get(use) + ");");
+                pw.println("        builder.style(");
+                pw.println("                " + styles.get(style) + ",");
+                pw.println("                " + uses.get(use) + ");");
             }
 
             // Register fault/exception information for this operation
-            writeFaultInfo(pw, operation);
-            pw.println(indent + "_operations[" + i + "] = oper;");
+            writeFaultInfo(pw, operation, "builder");
+
+            String operationName = "null";
+            if (style == Style.WRAPPED) {
+                Map partsMap =
+                        operation.getOperation().getInput().getMessage().getParts();
+                Iterator parts = partsMap.values().iterator();
+                QName q = null;
+                while (q == null && parts.hasNext()) {
+                    Part p = (Part) parts.next();
+                    q = p.getElementName();
+                }
+                if (q != null) {
+                    operationName = getStubQName(q);
+                } else {
+                    log.warn(Messages.getMessage(
+                            "missingPartsForMessage00",
+                            operation.getOperation().getInput()
+                                    .getMessage().getQName().toString()));
+                }
+            } else {
+                QName elementQName =
+                        Utils.getOperationQName(operation, bEntry, symbolTable);
+                if (elementQName != null) {
+                    operationName = getStubQName(elementQName);
+                }
+            }
+
+            String soapVersion = "null";
+            Iterator bindings =
+                    bEntry.getBinding().getExtensibilityElements().iterator();
+            while (bindings.hasNext()) {
+                Object binding = bindings.next();
+                if (binding instanceof SOAPBinding) {
+                    soapVersion =
+                            "org.apache.axis.soap.SOAPConstants.SOAP11_CONSTANTS";
+                } else if (binding instanceof UnknownExtensibilityElement) {
+                    QName name =
+                            ((UnknownExtensibilityElement) binding)
+                                    .getElementType();
+                    if (name.getNamespaceURI().equals(Constants.URI_WSDL12_SOAP)
+                            && name.getLocalPart().equals("binding")) {
+                        soapVersion =
+                                "org.apache.axis.soap.SOAPConstants.SOAP12_CONSTANTS";
+                    }
+                }
+            }
+
+            pw.println("        operations[" + i + "] = new OperationEntry(");
+            pw.println("                builder.build(),");
+            pw.println("                \"" + soapAction + "\",");
+            pw.println("                " + operationName + ",");
+            pw.println("                " + (use == Use.LITERAL) + ",");
+            pw.println("                " + hasMIME + ",");
+            pw.println("                "
+                    + bEntry.isOperationDIME(operation.getOperation().getName())
+                    + ",");
+            pw.println("                " + soapVersion + ");");
             pw.println("");
         }
 
         pw.println("    }");
+    }
+
+    protected void writeOperationHelpers(PrintWriter pw) {
+        pw.println("    /** Creates a QName from namespace and local-name strings. */");
+        pw.println("    private static javax.xml.namespace.QName _qName(");
+        pw.println("            String namespaceURI, String localPart) {");
+        pw.println("        return new javax.xml.namespace.QName(");
+        pw.println("                namespaceURI, localPart);");
+        pw.println("    }");
+        pw.println();
+        pw.println("    /** Builds an OperationDesc without exposing partial metadata. */");
+        pw.println("    private static final class OperationBuilder {");
+        pw.println("        private final org.apache.axis.description.OperationDesc operation;");
+        pw.println();
+        pw.println("        /** Creates a builder for an operation name. */");
+        pw.println("        private OperationBuilder(String name) {");
+        pw.println("            operation = new org.apache.axis.description.OperationDesc();");
+        pw.println("            operation.setName(name);");
+        pw.println("        }");
+        pw.println();
+        pw.println("        /** Adds one parameter descriptor. */");
+        pw.println("        private OperationBuilder parameter(");
+        pw.println("                javax.xml.namespace.QName name, byte mode,");
+        pw.println("                javax.xml.namespace.QName xmlType, Class<?> javaType,");
+        pw.println("                boolean inHeader, boolean outHeader,");
+        pw.println("                boolean omittable, boolean nillable,");
+        pw.println("                javax.xml.namespace.QName itemQName) {");
+        pw.println("            org.apache.axis.description.ParameterDesc parameter =");
+        pw.println("                    new org.apache.axis.description.ParameterDesc(");
+        pw.println("                            name, mode, xmlType, javaType, inHeader, outHeader);");
+        pw.println("            if (itemQName != null) parameter.setItemQName(itemQName);");
+        pw.println("            parameter.setOmittable(omittable);");
+        pw.println("            parameter.setNillable(nillable);");
+        pw.println("            operation.addParameter(parameter);");
+        pw.println("            return this;");
+        pw.println("        }");
+        pw.println();
+        pw.println("        /** Configures the operation return descriptor. */");
+        pw.println("        private OperationBuilder result(");
+        pw.println("                javax.xml.namespace.QName name,");
+        pw.println("                javax.xml.namespace.QName type,");
+        pw.println("                Class<?> javaType, boolean inHeader,");
+        pw.println("                javax.xml.namespace.QName itemQName) {");
+        pw.println("            if (name != null) operation.setReturnQName(name);");
+        pw.println("            operation.setReturnType(type);");
+        pw.println("            operation.setReturnClass(javaType);");
+        pw.println("            if (inHeader) operation.setReturnHeader(true);");
+        pw.println("            if (itemQName != null)");
+        pw.println("                operation.getReturnParamDesc().setItemQName(itemQName);");
+        pw.println("            return this;");
+        pw.println("        }");
+        pw.println();
+        pw.println("        /** Configures a void return descriptor. */");
+        pw.println("        private OperationBuilder voidResult() {");
+        pw.println("            operation.setReturnType(org.apache.axis.encoding.XMLType.AXIS_VOID);");
+        pw.println("            return this;");
+        pw.println("        }");
+        pw.println();
+        pw.println("        /** Configures SOAP style and use. */");
+        pw.println("        private OperationBuilder style(");
+        pw.println("                org.apache.axis.constants.Style style,");
+        pw.println("                org.apache.axis.constants.Use use) {");
+        pw.println("            operation.setStyle(style);");
+        pw.println("            operation.setUse(use);");
+        pw.println("            return this;");
+        pw.println("        }");
+        pw.println();
+        pw.println("        /** Adds one fault descriptor. */");
+        pw.println("        private OperationBuilder fault(");
+        pw.println("                org.apache.axis.description.FaultDesc fault) {");
+        pw.println("            operation.addFault(fault);");
+        pw.println("            return this;");
+        pw.println("        }");
+        pw.println();
+        pw.println("        /** Returns the completed operation descriptor. */");
+        pw.println("        private org.apache.axis.description.OperationDesc build() {");
+        pw.println("            return operation;");
+        pw.println("        }");
+        pw.println("    }");
+        pw.println();
+        pw.println("    /** Immutable metadata required to prepare an operation Call. */");
+        pw.println("    private static final class OperationEntry {");
+        pw.println("        private final org.apache.axis.description.OperationDesc descriptor;");
+        pw.println("        private final String soapAction;");
+        pw.println("        private final javax.xml.namespace.QName operationName;");
+        pw.println("        private final boolean literal;");
+        pw.println("        private final boolean attachments;");
+        pw.println("        private final boolean dime;");
+        pw.println("        private final org.apache.axis.soap.SOAPConstants soapVersion;");
+        pw.println();
+        pw.println("        /** Creates one operation metadata entry. */");
+        pw.println("        private OperationEntry(");
+        pw.println("                org.apache.axis.description.OperationDesc descriptor,");
+        pw.println("                String soapAction,");
+        pw.println("                javax.xml.namespace.QName operationName,");
+        pw.println("                boolean literal, boolean attachments, boolean dime,");
+        pw.println("                org.apache.axis.soap.SOAPConstants soapVersion) {");
+        pw.println("            this.descriptor = descriptor;");
+        pw.println("            this.soapAction = soapAction;");
+        pw.println("            this.operationName = operationName;");
+        pw.println("            this.literal = literal;");
+        pw.println("            this.attachments = attachments;");
+        pw.println("            this.dime = dime;");
+        pw.println("            this.soapVersion = soapVersion;");
+        pw.println("        }");
+        pw.println("    }");
+        pw.println();
+    }
+
+    private String getStubQName(QName qname) {
+        return "_qName(\"" + qname.getNamespaceURI()
+                + "\", \"" + qname.getLocalPart() + "\")";
+    }
+
+    private String getStubQNameWithLastLocalPart(QName qname) {
+        return "_qName(\"" + qname.getNamespaceURI()
+                + "\", \"" + Utils.getLastLocalPart(qname.getLocalPart())
+                + "\")";
     }
 
     /**
@@ -849,7 +1089,8 @@ public class JavaStubWriter extends JavaClassWriter {
      * @param pw     
      * @param bindOp 
      */
-    protected void writeFaultInfo(PrintWriter pw, BindingOperation bindOp) {
+    protected void writeFaultInfo(PrintWriter pw, BindingOperation bindOp,
+                                  String operationBuilder) {
 
         Map faultMap = bEntry.getFaults();
 
@@ -877,15 +1118,16 @@ public class JavaStubWriter extends JavaClassWriter {
 
             // output the registration API call
             pw.println(
-                    "        oper.addFault(new org.apache.axis.description.FaultDesc(");
-            pw.println("                      " + Utils.getNewQName(qname)
+                    "        " + operationBuilder
+                    + ".fault(new org.apache.axis.description.FaultDesc(");
+            pw.println(            "                " + getStubQName(qname)
                     + ",");
-            pw.println("                      \"" + className + "\",");
-            pw.println("                      "
-                    + Utils.getNewQName(info.getXMLType()) + ", ");
-            pw.println("                      "
+            pw.println("                \"" + className + "\",");
+            pw.println("                "
+                    + getStubQName(info.getXMLType()) + ", ");
+            pw.println("                "
                     + Utils.isFaultComplex(message, symbolTable));
-            pw.println("                     ));");
+            pw.println("        ));");
         }
     }
 
@@ -902,6 +1144,7 @@ public class JavaStubWriter extends JavaClassWriter {
         pw.println("            java.lang.Class cls;");
         pw.println("            javax.xml.namespace.QName qName;");
         pw.println("            javax.xml.namespace.QName qName2;");
+        pw.println("            javax.xml.namespace.QName typeQName;");
         pw.println(
                 "            java.lang.Class beansf = org.apache.axis.encoding.ser.BeanSerializerFactory.class;");
         pw.println(
@@ -932,14 +1175,10 @@ public class JavaStubWriter extends JavaClassWriter {
 
             QName qname = new QName(namespace, "DataHandler");
 
-            pw.println("            qName = new javax.xml.namespace.QName(\""
-                    + qname.getNamespaceURI() + "\", \""
-                    + qname.getLocalPart() + "\");");
-            pw.println("            cachedSerQNames.add(qName);");
+            pw.println("            qName = " + getStubQName(qname) + ";");
             pw.println("            cls = javax.activation.DataHandler.class;");
-            pw.println("            cachedSerClasses.add(cls);");
-            pw.println("            cachedSerFactories.add(mimesf);");
-            pw.println("            cachedDeserFactories.add(mimedf);");
+            pw.println("            typeMappings.add(new TypeMappingEntry(");
+            pw.println("                    cls, qName, mimesf, mimedf));");
             pw.println();
         }
     }    // writeSerializationDecls
@@ -954,49 +1193,46 @@ public class JavaStubWriter extends JavaClassWriter {
 
         QName qname = type.getQName();
 
-        pw.println("            qName = new javax.xml.namespace.QName(\""
-                + qname.getNamespaceURI() + "\", \"" + qname.getLocalPart()
-                + "\");");
-        pw.println("            cachedSerQNames.add(qName);");
+        pw.println("            qName = " + getStubQName(qname) + ";");
         pw.println("            cls = " + type.getName() + ".class;");
-        pw.println("            cachedSerClasses.add(cls);");
+        pw.println("            typeQName = qName;");
 
         if (type.getName().endsWith("[]")) {
             if (SchemaUtils.isListWithItemType(type.getNode())) {
-                pw.println("            cachedSerFactories.add(simplelistsf);");
-                pw.println("            cachedDeserFactories.add(simplelistdf);");
+                pw.println("            typeMappings.add(new TypeMappingEntry(");
+                pw.println("                    cls, typeQName, simplelistsf, simplelistdf));");
             } else {
                 // We use a custom serializer if WSDL told us the component type of the array.
                 // Both factories must be an instance, so we create a ArrayDeserializerFactory
                 if (type.getComponentType() != null) {
                     QName ct = type.getComponentType();
                     QName name = type.getItemQName();
-                    pw.println("            qName = new javax.xml.namespace.QName(\""
-                            + ct.getNamespaceURI() + "\", \"" + ct.getLocalPart()
-                            + "\");");
+                    pw.println("            qName = " + getStubQName(ct) + ";");
                     if(name != null) {
-                        pw.println("            qName2 = new javax.xml.namespace.QName(\""
-                                + name.getNamespaceURI() + "\", \"" + name.getLocalPart()
-                                + "\");");
+                        pw.println("            qName2 = " + getStubQName(name) + ";");
                     } else {
                         pw.println("            qName2 = null;");
                     }
-                    pw.println("            cachedSerFactories.add(new org.apache.axis.encoding.ser.ArraySerializerFactory(qName, qName2));");
-                    pw.println("            cachedDeserFactories.add(new org.apache.axis.encoding.ser.ArrayDeserializerFactory());");
+                    pw.println("            typeMappings.add(new TypeMappingEntry(");
+                    pw.println("                    cls, typeQName,");
+                    pw.println("                    new org.apache.axis.encoding.ser.ArraySerializerFactory(qName, qName2),");
+                    pw.println("                    new org.apache.axis.encoding.ser.ArrayDeserializerFactory()));");
                 } else {
-                    pw.println("            cachedSerFactories.add(arraysf);");
-                    pw.println("            cachedDeserFactories.add(arraydf);");
+                    pw.println("            typeMappings.add(new TypeMappingEntry(");
+                    pw.println("                    cls, typeQName, arraysf, arraydf));");
                 }
             }
         } else if ((type.getNode() != null) && (Utils.getEnumerationBaseAndValues(
                 type.getNode(), symbolTable) != null)) {
-            pw.println("            cachedSerFactories.add(enumsf);");
-            pw.println("            cachedDeserFactories.add(enumdf);");
+            pw.println("            typeMappings.add(new TypeMappingEntry(");
+            pw.println("                    cls, typeQName, enumsf, enumdf));");
         } else if (type.isSimpleType()) {
-            pw.println("            cachedSerFactories.add(org.apache.axis.encoding.ser.BaseSerializerFactory.createFactory(" +
-                    "org.apache.axis.encoding.ser.SimpleSerializerFactory.class, cls, qName));");
-            pw.println("            cachedDeserFactories.add(org.apache.axis.encoding.ser.BaseDeserializerFactory.createFactory(" +
-                    "org.apache.axis.encoding.ser.SimpleDeserializerFactory.class, cls, qName));");
+            pw.println("            typeMappings.add(new TypeMappingEntry(");
+            pw.println("                    cls, typeQName,");
+            pw.println("                    org.apache.axis.encoding.ser.BaseSerializerFactory.createFactory(");
+            pw.println("                            org.apache.axis.encoding.ser.SimpleSerializerFactory.class, cls, typeQName),");
+            pw.println("                    org.apache.axis.encoding.ser.BaseDeserializerFactory.createFactory(");
+            pw.println("                            org.apache.axis.encoding.ser.SimpleDeserializerFactory.class, cls, typeQName)));");
         } else if (type.getBaseType() != null) {
 
             // serializers are not required for types derived from base types
@@ -1007,11 +1243,11 @@ public class JavaStubWriter extends JavaClassWriter {
             // factory, it is assumed to be not-defined and the delegate
             // will be checked, the end delegate is DefaultTypeMappingImpl
             // that'll get it right with the base type name
-            pw.println("            cachedSerFactories.add(null);");
-            pw.println("            cachedDeserFactories.add(simpledf);");
+            pw.println("            typeMappings.add(new TypeMappingEntry(");
+            pw.println("                    cls, typeQName, null, simpledf));");
         } else {
-            pw.println("            cachedSerFactories.add(beansf);");
-            pw.println("            cachedDeserFactories.add(beandf);");
+            pw.println("            typeMappings.add(new TypeMappingEntry(");
+            pw.println("                    cls, typeQName, beansf, beandf));");
         }
 
         pw.println();
@@ -1038,135 +1274,25 @@ public class JavaStubWriter extends JavaClassWriter {
         	return;
         }
         pw.println(parms.signature + " {");
-        pw.println("        if (super.cachedEndpoint == null) {");
-        pw.println(
-                "            throw new org.apache.axis.NoEndPointException();");
-        pw.println("        }");
-        pw.println("        org.apache.axis.client.Call _call = createCall();");
-        pw.println("        _call.setOperation(_operations[" + opIndex + "]);");
-
-        // SoapAction
-        if (soapAction != null) {
-            pw.println("        _call.setUseSOAPAction(true);");
-            pw.println("        _call.setSOAPActionURI(\"" + soapAction
-                    + "\");");
-        }
-
-        boolean hasMIME = Utils.hasMIME(bEntry, operation);
-
-        // Encoding: literal or encoded use.
-        Use use = bEntry.getInputBodyType(operation.getOperation());
-
-        if (use == Use.LITERAL) {
-
-            // Turn off encoding
-            pw.println("        _call.setEncodingStyle(null);");
-
-            // turn off XSI types
-            pw.println(
-                    "        _call.setProperty(org.apache.axis.client.Call.SEND_TYPE_ATTR, Boolean.FALSE);");
-        }
-
-        if (hasMIME || (use == Use.LITERAL)) {
-
-            // If it is literal, turn off multirefs.
-            // 
-            // If there are any MIME types, turn off multirefs.
-            // I don't know enough about the guts to know why
-            // attachments don't work with multirefs, but they don't.
-            pw.println(
-                    "        _call.setProperty(org.apache.axis.AxisEngine.PROP_DOMULTIREFS, Boolean.FALSE);");
-        }
-
-        Style style = Style.getStyle(opStyle, bEntry.getBindingStyle());
-
-        if ((style == Style.DOCUMENT) && symbolTable.isWrapped()) {
-            style = Style.WRAPPED;
-        }
-
-        Iterator iterator =
-                bEntry.getBinding().getExtensibilityElements().iterator();
-
-        while (iterator.hasNext()) {
-            Object obj = iterator.next();
-
-            if (obj instanceof SOAPBinding) {
-                pw.println(
-                        "        _call.setSOAPVersion(org.apache.axis.soap.SOAPConstants.SOAP11_CONSTANTS);");
-            } else if (obj instanceof UnknownExtensibilityElement) {
-
-                // TODO: After WSDL4J supports soap12, change this code
-                UnknownExtensibilityElement unkElement =
-                        (UnknownExtensibilityElement) obj;
-                QName name =
-                        unkElement.getElementType();
-
-                if (name.getNamespaceURI().equals(Constants.URI_WSDL12_SOAP)
-                        && name.getLocalPart().equals("binding")) {
-                    pw.println(
-                            "        _call.setSOAPVersion(org.apache.axis.soap.SOAPConstants.SOAP12_CONSTANTS);");
-                }
-            }
-        }
-
-        // Operation name
-        if (style == Style.WRAPPED) {
-
-            // We need to make sure the operation name, which is what we
-            // wrap the elements in, matches the Qname of the parameter
-            // element.
-            Map partsMap =
-                    operation.getOperation().getInput().getMessage().getParts();
-            Iterator i = partsMap.values().iterator();
-            QName q = null;
-            while (q == null && i.hasNext()) {
-            	Part p = (Part) i.next();
-            	q = p.getElementName();
-            }
-            if(q != null) {
-                pw.println("        _call.setOperationName(" + Utils.getNewQName(q)
-                        + ");");
-            } else {
-                log.warn(Messages.getMessage("missingPartsForMessage00",operation.getOperation().getInput().getMessage().getQName().toString())); 
-            }
-        } else {
-            QName elementQName = Utils.getOperationQName(operation, bEntry,
-                    symbolTable);
-
-            if (elementQName != null) {
-                pw.println("        _call.setOperationName("
-                        + Utils.getNewQName(elementQName) + ");");
-            }
-        }
-
-        pw.println();
-
-        // Set the headers
-        pw.println("        setRequestHeaders(_call);");
-
-        // Set the attachments
-        pw.println("        setAttachments(_call);");
-
-        // Set DIME flag if needed
-        if (bEntry.isOperationDIME(operation.getOperation().getName())) {
-            pw.println(
-                    "        _call.setProperty(_call.ATTACHMENT_ENCAPSULATION_FORMAT, _call.ATTACHMENT_ENCAPSULATION_FORMAT_DIME);");
-        }
 
         // Invoke the operation
         if (oneway) {
-            pw.print("        _call.invokeOneWay(");
+            pw.println("        invokeOneWay(");
+            pw.println("                OPERATIONS[" + opIndex + "],");
         } else {
-            pw.print(" try {");
-            pw.print("        java.lang.Object _resp = _call.invoke(");
+            pw.println("        try {");
+            pw.println("            InvocationResult _invocation = invoke(");
+            pw.println("                    OPERATIONS[" + opIndex + "],");
         }
-
-        pw.print("new java.lang.Object[] {");
+        pw.print("                    new java.lang.Object[] {");
         writeParameters(pw, parms);
         pw.println("});");
-        pw.println();
 
         if (!oneway) {
+            pw.println(
+                    "            org.apache.axis.client.Call _call = _invocation.call;");
+            pw.println("            java.lang.Object _resp = _invocation.response;");
+            pw.println();
             writeResponseHandling(pw, parms);
         }
 
@@ -1219,16 +1345,9 @@ public class JavaStubWriter extends JavaClassWriter {
      */
     protected void writeResponseHandling(PrintWriter pw, Parameters parms) {
 
-        pw.println("        if (_resp instanceof java.rmi.RemoteException) {");
-        pw.println("            throw (java.rmi.RemoteException)_resp;");
-        pw.println("        }");
-
         int allOuts = parms.outputs + parms.inouts;
 
         if (allOuts > 0) {
-            pw.println("        else {");
-            pw.println("            extractAttachments(_call);");
-
             if (allOuts == 1) {
                 if (parms.returnParam != null) {
                     writeOutputAssign(pw, "return ",
@@ -1244,7 +1363,8 @@ public class JavaStubWriter extends JavaClassWriter {
                     }
 
                     String javifiedName = Utils.xmlNameToJava(p.getName());
-                    String qnameName = Utils.getNewQNameWithLastLocalPart(p.getQName());
+                    String qnameName =
+                            getStubQNameWithLastLocalPart(p.getQName());
 
                     pw.println("            java.util.Map _output;");
                     pw.println(
@@ -1263,8 +1383,8 @@ public class JavaStubWriter extends JavaClassWriter {
                 for (int i = 0; i < parms.list.size(); ++i) {
                     Parameter p = (Parameter) parms.list.get(i);
                     String javifiedName = Utils.xmlNameToJava(p.getName());
-                    String qnameName = 
-                            Utils.getNewQNameWithLastLocalPart(p.getQName());
+                    String qnameName =
+                            getStubQNameWithLastLocalPart(p.getQName());
 
                     if (p.getMode() != Parameter.IN) {
                         writeOutputAssign(pw,
@@ -1282,9 +1402,6 @@ public class JavaStubWriter extends JavaClassWriter {
                 }
             }
 
-            pw.println("        }");
-        } else {
-            pw.println("        extractAttachments(_call);");
         }
         // End catch
         // Get faults
@@ -1300,22 +1417,22 @@ public class JavaStubWriter extends JavaClassWriter {
                 exceptionsThrowsList.add(thrExcep[i].trim());
             }
         }
-        pw.println("  } catch (org.apache.axis.AxisFault axisFaultException) {");
+        pw.println("        } catch (org.apache.axis.AxisFault axisFaultException) {");
         if (faults != null && faults.size() > 0) {
-            pw.println("    if (axisFaultException.detail != null) {");
+            pw.println("            if (axisFaultException.detail != null) {");
             for (Iterator faultIt = exceptionsThrowsList.iterator(); faultIt
                     .hasNext();) {
                 String exceptionFullName = (String) faultIt.next();
-                pw.println("        if (axisFaultException.detail instanceof "
+                pw.println("                if (axisFaultException.detail instanceof "
                         + exceptionFullName + ") {");
-                pw.println("              throw (" + exceptionFullName
+                pw.println("                    throw (" + exceptionFullName
                         + ") axisFaultException.detail;");
-                pw.println("         }");
+                pw.println("                }");
             }
-            pw.println("   }");
+            pw.println("            }");
         }
-        pw.println("  throw axisFaultException;");
-        pw.println("}");
+        pw.println("            throw axisFaultException;");
+        pw.println("        }");
     }    // writeResponseHandling
 
     /**
@@ -1358,7 +1475,7 @@ public class JavaStubWriter extends JavaClassWriter {
                             source + ", " + typeName + ".class)"));
             pw.println("            }");
         } else {
-            pw.println("              " + target
+            pw.println("            " + target
                     + Utils.getResponseString(param, source));
         }
     }
