@@ -100,3 +100,5 @@ public class NormalizedString extends Object implements java.io.Serializable {
         return s1.equals(m_value);
     }
 }
+
+

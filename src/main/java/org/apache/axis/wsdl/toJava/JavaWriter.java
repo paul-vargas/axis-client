@@ -373,3 +373,5 @@ public abstract class JavaWriter implements Generator {
         }
     }                        // writeComment
 }    // abstract class JavaWriter
+
+

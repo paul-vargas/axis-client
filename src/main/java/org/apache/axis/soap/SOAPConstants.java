@@ -101,3 +101,5 @@ public interface SOAPConstants extends Serializable {
      */ 
     QName getArrayType();
 }
+
+

@@ -53,3 +53,5 @@ public class EnumDeserializer extends SimpleDeserializer {
         return fromStringMethod.invoke(null,new Object [] { source });
     }
 }
+
+

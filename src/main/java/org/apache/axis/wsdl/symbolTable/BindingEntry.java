@@ -703,3 +703,5 @@ public class BindingEntry extends SymTabEntry {
         }
     }    // class OperationAttr
 }        // class BindingEntry
+
+

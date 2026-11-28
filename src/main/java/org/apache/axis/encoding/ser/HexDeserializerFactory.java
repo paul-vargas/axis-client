@@ -27,3 +27,5 @@ public class HexDeserializerFactory extends BaseDeserializerFactory {
         super(HexDeserializer.class, xmlType, javaType);
     }
 }
+
+

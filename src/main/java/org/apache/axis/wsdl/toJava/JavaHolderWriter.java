@@ -105,3 +105,5 @@ public class JavaHolderWriter extends JavaClassWriter {
         }
     }
 }    // class JavaHolderWriter
+
+

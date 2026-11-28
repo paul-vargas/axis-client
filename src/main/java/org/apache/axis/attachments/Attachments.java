@@ -248,3 +248,5 @@ public interface Attachments extends java.io.Serializable {
      */
     public IncomingAttachmentStreams getIncomingAttachmentStreams();
 }
+
+

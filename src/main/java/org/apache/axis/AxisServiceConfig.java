@@ -31,3 +31,5 @@ public interface AxisServiceConfig
      */
     public String getAllowedMethods();
 }
+
+

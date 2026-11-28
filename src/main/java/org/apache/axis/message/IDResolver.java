@@ -32,3 +32,5 @@ public interface IDResolver
      */ 
     public void   addReferencedObject(String id, Object referent);
 }
+
+

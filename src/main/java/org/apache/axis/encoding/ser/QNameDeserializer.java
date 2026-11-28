@@ -62,3 +62,5 @@ public class QNameDeserializer extends SimpleDeserializer {
         this.context = context;
     } // onStartElement
 }
+
+

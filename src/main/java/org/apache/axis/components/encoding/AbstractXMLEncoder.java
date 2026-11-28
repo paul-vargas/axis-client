@@ -126,3 +126,5 @@ public abstract class AbstractXMLEncoder implements XMLEncoder {
         return new StringBuffer(aXmlString.substring(0, pos));
     }
 }
+
+

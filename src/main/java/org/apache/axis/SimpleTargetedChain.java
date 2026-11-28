@@ -118,3 +118,5 @@ public class SimpleTargetedChain extends SimpleChain implements TargetedChain
 
     public Handler getResponseHandler() { return( responseHandler ); }
 };
+
+

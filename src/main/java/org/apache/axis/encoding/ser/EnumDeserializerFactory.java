@@ -27,3 +27,5 @@ public class EnumDeserializerFactory extends BaseDeserializerFactory {
         super(EnumDeserializer.class, xmlType, javaType);  // Can't share deserializers
     }
 }
+
+

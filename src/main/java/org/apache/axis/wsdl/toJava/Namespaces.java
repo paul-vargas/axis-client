@@ -271,3 +271,5 @@ public class Namespaces extends HashMap {
         return pkg2NamespacesMap;
     }
 }    // class Namespaces
+
+

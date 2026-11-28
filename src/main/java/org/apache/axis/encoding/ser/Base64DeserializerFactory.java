@@ -27,3 +27,5 @@ public class Base64DeserializerFactory extends BaseDeserializerFactory {
         super(Base64Deserializer.class, xmlType, javaType);
     }
 }
+
+

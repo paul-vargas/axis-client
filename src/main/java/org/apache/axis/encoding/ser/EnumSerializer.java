@@ -86,3 +86,5 @@ public class EnumSerializer extends SimpleSerializer
         return types.writeEnumType(xmlType, javaType);
     }
 }
+
+

@@ -27,3 +27,5 @@ public interface ParserControl
 {
     boolean isFinished( int lastOptionCode );
 }
+
+

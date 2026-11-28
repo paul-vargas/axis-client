@@ -123,3 +123,5 @@ public interface GeneratorFactory {
      */
     public BaseTypeMapping getBaseTypeMapping();
 }
+
+

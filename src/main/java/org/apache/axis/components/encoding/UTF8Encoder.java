@@ -94,3 +94,5 @@ class UTF8Encoder extends AbstractXMLEncoder {
         }
     }
 }
+
+

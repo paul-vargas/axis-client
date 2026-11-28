@@ -87,3 +87,5 @@ public class BeanSerializerFactory extends BaseSerializerFactory {
     }
 
 }
+
+

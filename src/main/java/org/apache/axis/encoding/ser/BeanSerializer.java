@@ -650,3 +650,5 @@ public class BeanSerializer implements Serializer, Serializable {
                            propString);
     }
 }
+
+

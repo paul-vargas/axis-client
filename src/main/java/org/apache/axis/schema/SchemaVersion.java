@@ -56,3 +56,5 @@ public interface SchemaVersion extends Serializable {
      */ 
     public void registerSchemaSpecificTypes(TypeMappingImpl tm);
 }
+
+

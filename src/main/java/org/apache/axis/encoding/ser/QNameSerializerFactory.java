@@ -26,3 +26,5 @@ public class QNameSerializerFactory extends BaseSerializerFactory {
         super(QNameSerializer.class, xmlType, javaType);   // true indicates shared class
     }
 }
+
+

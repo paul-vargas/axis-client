@@ -176,3 +176,5 @@ public class JavaImplWriter extends JavaClassWriter {
         pw.println();
     }    // writeOperation
 }    // class JavaImplWriter
+
+

@@ -44,3 +44,5 @@ public interface SecurityProvider
      */
     public boolean userMatches(AuthenticatedUser user, String principal);
 }
+
+

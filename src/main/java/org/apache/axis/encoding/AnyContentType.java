@@ -28,3 +28,5 @@ public interface AnyContentType {
     public void set_any(MessageElement[] any);
 }
     
+
+

@@ -26,3 +26,5 @@ public interface WSDDTypeMappingContainer {
     public void deployTypeMapping(WSDDTypeMapping mapping)
            throws WSDDException;
 }
+
+

@@ -164,3 +164,5 @@ public interface Handler extends Serializable {
      */
     public void generateWSDL(MessageContext msgContext) throws AxisFault;
 };
+
+

@@ -39,3 +39,5 @@ public interface Undefined {
      */
     public void update(TypeEntry def) throws IOException;
 }
+
+

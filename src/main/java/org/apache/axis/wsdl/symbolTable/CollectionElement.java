@@ -42,3 +42,5 @@ public class CollectionElement extends DefinedElement implements CollectionTE {
         super(pqName, refType, pNode, dims);
     }
 }
+
+

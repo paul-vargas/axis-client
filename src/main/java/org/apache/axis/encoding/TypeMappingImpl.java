@@ -780,3 +780,4 @@ public class TypeMappingImpl implements Serializable
         return (Class[])temp.toArray(new Class[temp.size()]);
     }
 }
+

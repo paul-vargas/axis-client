@@ -520,3 +520,5 @@ public class JavaSkelWriter extends JavaClassWriter {
         pw.println();
     }    // writeSkeletonOperation
 }    // class JavaSkelWriter
+
+

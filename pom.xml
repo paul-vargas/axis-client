@@ -13,7 +13,7 @@
   <description>Cliente Apache Axis 1.4 y generador WSDL2Java.</description>
 
   <properties>
-    <project.build.sourceEncoding>ISO-8859-1</project.build.sourceEncoding>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
@@ -81,8 +81,8 @@
         <artifactId>maven-resources-plugin</artifactId>
         <version>3.3.1</version>
         <configuration>
-          <encoding>ISO-8859-1</encoding>
-          <propertiesEncoding>ISO-8859-1</propertiesEncoding>
+          <encoding>UTF-8</encoding>
+          <propertiesEncoding>UTF-8</propertiesEncoding>
           <useDefaultDelimiters>false</useDefaultDelimiters>
           <delimiters>
             <delimiter>#</delimiter>
@@ -94,7 +94,7 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <encoding>ISO-8859-1</encoding>
+          <encoding>UTF-8</encoding>
           <source>${maven.compiler.source}</source>
           <target>${maven.compiler.target}</target>
           <debug>true</debug>

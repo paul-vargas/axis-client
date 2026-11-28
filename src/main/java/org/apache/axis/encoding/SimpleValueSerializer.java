@@ -32,3 +32,5 @@ public interface SimpleValueSerializer extends Serializer {
      */
     public String getValueAsString(Object value, SerializationContext context);
 }
+
+

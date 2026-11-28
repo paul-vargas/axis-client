@@ -168,3 +168,5 @@ public class JavaFaultWriter extends JavaClassWriter {
         pw.println("    }");
     }    // writeFileBody
 }    // class JavaFaultWriter
+
+

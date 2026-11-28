@@ -64,3 +64,5 @@ public class Detail extends SOAPFaultElement implements javax.xml.soap.Detail {
         return this.getChildElements();
     }
 }
+
+

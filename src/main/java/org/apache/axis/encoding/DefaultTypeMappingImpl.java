@@ -623,3 +623,5 @@ public class DefaultTypeMappingImpl extends TypeMappingImpl {
     public void setSupportedEncodings(String[] namespaceURIs) {
     }
 }
+
+

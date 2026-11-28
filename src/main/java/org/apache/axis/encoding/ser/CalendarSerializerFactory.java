@@ -27,3 +27,5 @@ public class CalendarSerializerFactory extends BaseSerializerFactory {
         super(CalendarSerializer.class, xmlType, javaType);   // true indicates shared class
     }
 }
+
+

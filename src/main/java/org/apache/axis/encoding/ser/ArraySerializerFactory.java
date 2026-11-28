@@ -88,3 +88,5 @@ public class ArraySerializerFactory extends BaseSerializerFactory {
             return new ArraySerializer(javaType, xmlType, componentType, componentQName);
     }
 }
+
+

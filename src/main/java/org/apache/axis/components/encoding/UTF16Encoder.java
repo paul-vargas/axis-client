@@ -92,3 +92,5 @@ class UTF16Encoder extends AbstractXMLEncoder {
         }
     }
 }
+
+

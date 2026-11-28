@@ -176,3 +176,5 @@ public class Schema implements java.io.Serializable {
                         _javaType, _xmlType, typeDesc);
     }
 }
+
+

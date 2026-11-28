@@ -104,3 +104,5 @@ public class Scope extends Enum {
         super(type, DEFAULT.getValue(), DEFAULT.getName());
     }
 }
+
+

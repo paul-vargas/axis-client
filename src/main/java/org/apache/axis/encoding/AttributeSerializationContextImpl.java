@@ -54,3 +54,5 @@ public class AttributeSerializationContextImpl extends SerializationContext
        return parent.qName2String(qname);
    }
 }
+
+

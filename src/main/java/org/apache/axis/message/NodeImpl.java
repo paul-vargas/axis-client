@@ -1001,3 +1001,5 @@ public class NodeImpl implements org.w3c.dom.Node, javax.xml.soap.Node,
         this._isDirty = false;
     }
 }
+
+

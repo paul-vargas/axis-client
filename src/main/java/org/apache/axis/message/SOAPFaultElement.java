@@ -25,3 +25,5 @@ package org.apache.axis.message;
  */
 public class SOAPFaultElement extends MessageElement implements javax.xml.soap.SOAPFaultElement {
 }
+
+

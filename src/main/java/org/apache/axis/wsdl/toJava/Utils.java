@@ -1382,3 +1382,5 @@ public class Utils extends org.apache.axis.wsdl.symbolTable.Utils {
         return te.getComponentType();
     }
 }    // class Utils
+
+

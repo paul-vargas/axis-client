@@ -169,3 +169,5 @@ public class WSDDConstants
     public static final String ATTR_INNER_NAME = "innerName";
 
 }
+
+

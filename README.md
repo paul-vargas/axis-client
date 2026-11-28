@@ -1,73 +1,135 @@
-# Proyecto autocontenido de `axis.jar`
+# Apache Axis 1.4 client — edición modernizada
 
-Este directorio separa el codigo y los recursos propios del JAR `axis.jar`
-de Apache Axis 1.4. Las fuentes de JAX-RPC, SAAJ, Axis Ant y XMLBeans no forman
-parte de este proyecto; sus binarios necesarios para compilar permanecen en
-`lib/`.
+Fork centrado en el **cliente Java de Apache Axis 1.4** y en su generador
+**WSDL2Java**. El objetivo de este repositorio es facilitar la compilación y el
+uso de `axis.jar` con Maven y JDK modernos, sin cambiar el protocolo ni las APIs
+SOAP/JAX-RPC que consumen los clientes existentes.
 
-Es un proyecto Java de Eclipse listo para importar con
-`File > Import > Existing Projects into Workspace`. Eclipse usa `src` como
-carpeta de fuentes y `bin` como salida.
+El proyecto se basa en el `axis.jar` publicado originalmente por el proyecto
+Apache Axis 1.4. La variante histórica completa queda representada por el
+commit inicial de este repositorio; los cambios posteriores modernizan el código
+cliente, el empaquetado y la salida de WSDL2Java. Este repositorio **no es una
+distribución oficial de Apache** ni reemplaza el mantenimiento o el soporte del
+proyecto original.
+
+## Relación con Apache Axis 1.4
+
+Esta edición conserva:
+
+- Los paquetes `org.apache.axis.*`.
+- El modelo SOAP 1.1/SOAP 1.2 y JAX-RPC del Axis 1.4 original.
+- La interoperabilidad con clientes, stubs y servicios generados para Axis 1.4.
+- Los artefactos externos de JAX-RPC, SAAJ, WSDL4J, Activation y Mail como
+  dependencias separadas.
+
+Por tanto, debe considerarse una **alternativa modernizada al `axis.jar`
+original**, no una nueva versión de Axis. La funcionalidad implementada en
+`org.apache.axis` mantiene esa identidad para poder sustituir el JAR en
+aplicaciones legadas.
+
+No se deben incluir a la vez el `axis.jar` oficial y el generado por este
+repositorio dentro del mismo cargador de clases: ambos contienen las mismas
+clases plenamente cualificadas y podrían producir comportamientos dependientes
+del orden del classpath. Sí puede reutilizarse la distribución original para
+obtener componentes complementarios o comparar clientes:
+
+- Dependencias como `jaxrpc.jar` y `saaj.jar`.
+- WSDLs y configuración existentes.
+- Clientes o stubs previamente generados.
+- Clientes generados con esta edición y ejecutados, cuando sean compatibles con
+  las versiones de Java usadas, con las APIs del Axis 1.4 original.
+
+Para una aplicación nueva es preferible elegir una sola variante de
+`org.apache.axis` en todo el classloader.
+
+## Diferencias principales
+
+| Área | Axis 1.4 original | Esta edición |
+| --- | --- | --- |
+| Construcción | Ant y dependencias históricas incluidas en `lib/` | Maven y dependencias resueltas desde repositorios Maven |
+| Nivel de Java del proyecto | Código y bytecode históricos | Compilación objetivo Java 8 |
+| Alcance | JAR completo con componentes cliente, servidor y extensiones opcionales | Núcleo cliente de Axis y herramientas necesarias para WSDL2Java |
+| Registro | Commons Logging/Discovery | SLF4J API |
+| Colecciones generadas | Tipos crudos (`Vector`, `HashMap`) | Tipos genéricos cuando el contrato permite conocer el componente; `Object` cuando no está definido |
+| Beans generados | Sin `serialVersionUID` estable | `serialVersionUID = 1L` |
+| `equals`/`hashCode` | Implementación histórica | Comparaciones de coma flotante, colecciones profundas y composición de hash modernas |
+| Stubs generados | Repetición de configuración y vectores paralelos | Metadatos de operación y mapeos encapsulados en helpers tipados |
+| Compatibilidad con Jakarta EE | Usa JAX-RPC/SAAJ de paquetes `javax.*` | Sin cambios: continúa siendo una edición `javax.*` |
+
+El recorte a cliente elimina componentes del JAR oficial que no son necesarios
+para esta finalidad, incluyendo infraestructura de servidor, servlet, JMS,
+CORBA/EJB/RMI, monitorización y varios adaptadores opcionales. No se
+distribuyen los JARs históricos ni extensiones propietarias desde `lib/`.
+
+### Posibles beneficios
+
+- Construcción reproducible con un único `pom.xml`.
+- Menor dependencia de binarios heredados almacenados en el repositorio.
+- Integración sencilla con IDEs y pipelines que ya usan Maven.
+- Compatibilidad con compiladores y JDK actuales mediante bytecode Java 8.
+- Clientes WSDL2Java más legibles y con mejor tipado de colecciones y beans.
+- Integración del registro con Logback, Log4j 2 u otro backend SLF4J elegido por
+  la aplicación.
+- Posibilidad de reutilizar el runtime oficial de Axis 1.4 para código
+  generado, manteniendo separados el generador moderno y el runtime legado.
+
+Estas mejoras no convierten Axis 1.4 en una pila SOAP moderna ni solucionan por
+sí mismas vulnerabilidades históricas. Axis 1.4 está retirado y debe evaluarse
+su uso en aplicaciones heredadas dentro de un entorno controlado.
 
 ## Requisitos
 
-- Ant 1.8 o posterior para ejecutar el build.
-- Un compilador compatible con Java 1.4. La version 1.4.2 de `javac` es la
-  opcion recomendada para reproducir el bytecode historico. El build solicita
-  `-source 1.3 -target 1.3`, igual que el build original de Axis 1.4.
+- JDK 8 o posterior.
+- Maven 3.6 o posterior.
+- Una implementación SLF4J en la aplicación si se desean registros en
+  ejecución; el API de SLF4J ya está declarada como dependencia.
 
-## Compilar y generar el JAR
+## Compilar
 
-Con `javac` disponible en `PATH`:
-
-```bat
-ant jar
+```powershell
+mvn clean package
 ```
 
-Con un compilador especifico:
+El artefacto se genera en:
 
-```bat
-ant jar -Djavac.executable=C:\ruta\jdk1.4\bin\javac.exe
+```text
+target\axis.jar
 ```
 
-El build muestra las rutas usadas, borra la salida anterior, compila 636
-fuentes de Axis, copia los recursos, sustituye la fecha/version en los
-recursos i18n y genera `dist\axis.jar`.
+El proyecto conserva las dependencias JAX-RPC, SAAJ y WSDL4J fuera del JAR. Al
+generar clientes, se deben incluir estas dependencias en el classpath o en el
+proyecto consumidor:
 
-La comparacion oficial de referencia es
-`axis-1_4\lib\axis.jar` dentro de `C:\Users\paul\Downloads\axis-bin-1_4.zip`.
-Contiene 780 entradas y bytecode Java 1.3 (`class major 47`). El manifest del
-archivo publicado incluye la fecha y hora originales; el JAR recien generado
-incluye metadatos de la ejecucion actual salvo que se configure
-`-Dimplementation.version`. Para reproducir los valores del JAR oficial:
-
-```bat
-ant jar -Djavac.executable=C:\ruta\jdk1.4\bin\javac.exe ^
-  "-Dbuild.time=Apr 22, 2006 (06:55:48 PDT)" ^
-  "-Dimplementation.version=1.4 1855 April 22 2006"
+```powershell
+mvn dependency:copy-dependencies "-DoutputDirectory=target\lib"
 ```
 
-El bytecode compilado con el JDK 1.4.2 indicado coincide byte a byte con
-las 771 clases del JAR oficial. Los unicos contenidos variables son las dos
-propiedades i18n con la fecha anterior y el manifest; los nombres de las 780
-entradas no presentan faltantes ni extras.
+Para usar esta edición desde otro proyecto Maven sin publicar un artefacto en un
+repositorio remoto, puede instalarse localmente:
 
-Para borrar las salidas:
-
-```bat
-ant clean
+```powershell
+mvn clean install
 ```
 
-## Alcance
+## Usar WSDL2Java
 
-Se omiten las diez implementaciones opcionales que no aparecen en el
-`axis.jar` historico incluido en el repositorio:
+Ejemplo en Windows con las dependencias copiadas:
 
-- `ComProvider` y `COMBridge`.
-- adaptadores IBM JSSE y SonicMQ.
-- `JettyAxisServer`.
-- cuatro serializadores XMLBeans.
+```powershell
+java -cp "target\classes;target\lib\*" org.apache.axis.wsdl.WSDL2Java `
+  -o generated-client ruta\servicio.wsdl
+```
 
-Las dependencias externas estan aisladas en `lib/` y nunca se agregan al JAR
-de salida. El build mantiene la separacion original entre `axis.jar`,
-`jaxrpc.jar` y `saaj.jar`.
+Después puede compilarse el cliente con Java 8 o posterior junto con `axis.jar`
+de este repositorio y sus dependencias. WSDL2Java conserva los metadatos del
+WSDL; por ejemplo, una colección declarada como `apachesoap:Vector` de
+elementos `xsd:anyType` se genera como `Vector<Object>`, aunque sus elementos
+puedan deserializarse en tipos concretos cuando la respuesta SOAP incluye el
+`xsi:type` correspondiente.
+
+## Licencia y atribución
+
+Este fork deriva del código Apache Axis 1.4 y conserva sus archivos
+[`LICENSE`](LICENSE) y [`NOTICE`](NOTICE). Apache y Axis son marcas o proyectos
+de sus respectivos propietarios; esta edición no implica afiliación, respaldo
+ni soporte por parte de la Apache Software Foundation.

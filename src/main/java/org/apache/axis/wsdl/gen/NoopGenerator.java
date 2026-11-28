@@ -30,3 +30,5 @@ public class NoopGenerator implements Generator {
     public void generate() throws IOException {
     }    // generate
 }    // class NoopGenerator
+
+

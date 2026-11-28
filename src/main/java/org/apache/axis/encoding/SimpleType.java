@@ -25,3 +25,4 @@ package org.apache.axis.encoding;
 public interface SimpleType {
 }
     
+

@@ -111,3 +111,5 @@ public class SOAP11Constants implements SOAPConstants {
         return Constants.SOAP_ARRAY;
     }
 }
+
+

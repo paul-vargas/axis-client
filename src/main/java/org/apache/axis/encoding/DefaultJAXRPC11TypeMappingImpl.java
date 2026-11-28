@@ -108,3 +108,4 @@ public class DefaultJAXRPC11TypeMappingImpl extends DefaultTypeMappingImpl {
                 java.math.BigInteger.class);
     }
 }
+

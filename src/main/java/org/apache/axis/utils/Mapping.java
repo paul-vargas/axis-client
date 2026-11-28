@@ -46,3 +46,5 @@ public class Mapping implements Serializable {
         this.prefix = prefix.intern();
     }
 }
+
+

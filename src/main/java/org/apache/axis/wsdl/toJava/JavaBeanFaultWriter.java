@@ -139,3 +139,5 @@ public class JavaBeanFaultWriter extends JavaBeanWriter {
         super.writeFileFooter(pw);
     }    // writeFileFooter
 }    // class JavaBeanFaultWriter
+
+

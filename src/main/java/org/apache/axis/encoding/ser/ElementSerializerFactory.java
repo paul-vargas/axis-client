@@ -27,3 +27,5 @@ public class ElementSerializerFactory extends BaseSerializerFactory {
         super(ElementSerializer.class);  // Share ElementSerializer instance
     }
 }
+
+

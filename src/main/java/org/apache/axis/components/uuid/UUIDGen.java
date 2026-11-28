@@ -38,3 +38,4 @@ package org.apache.axis.components.uuid;
 public interface UUIDGen {
     public String nextUUID();
 }
+

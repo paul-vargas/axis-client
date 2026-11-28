@@ -27,3 +27,5 @@ public class HexSerializerFactory extends BaseSerializerFactory {
         super(HexSerializer.class, xmlType, javaType);  // Share HexSerializer instance
     }
 }
+
+

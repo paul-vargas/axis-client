@@ -32,3 +32,5 @@ public class NoEndPointException extends AxisFault
         super("Server.NoEndpoint", Messages.getMessage("noEndpoint"), null, null);
     } // ctor
 } // class NoEndPointException
+
+
