@@ -51,5 +51,3 @@ public class HexDeserializer extends SimpleDeserializer {
         return result;
     }
 }
-
-

@@ -54,5 +54,3 @@ public class InputStreamBody extends SOAPBodyElement
         }        
     }
 }
-
-

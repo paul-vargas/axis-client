@@ -44,6 +44,3 @@ public final class UnsignedByteHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

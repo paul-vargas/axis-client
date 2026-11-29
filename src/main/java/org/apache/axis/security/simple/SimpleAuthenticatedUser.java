@@ -41,5 +41,3 @@ public class SimpleAuthenticatedUser implements AuthenticatedUser {
         return name;
     }
 }
-
-

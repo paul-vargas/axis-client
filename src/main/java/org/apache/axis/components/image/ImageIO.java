@@ -45,6 +45,3 @@ public interface ImageIO {
     public Image loadImage(InputStream in)
             throws Exception;
 }
-
-
-

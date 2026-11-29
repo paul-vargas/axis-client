@@ -45,5 +45,3 @@ public class RPCHeaderParam extends SOAPHeaderElement
         rpcParam.serialize(context);
     }
 }
-
-

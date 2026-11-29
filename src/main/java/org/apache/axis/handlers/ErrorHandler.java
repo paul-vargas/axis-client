@@ -37,5 +37,3 @@ public class ErrorHandler extends BasicHandler {
     }
 
 };
-
-

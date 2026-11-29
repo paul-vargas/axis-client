@@ -161,5 +161,3 @@ public interface ServiceDesc extends Serializable {
 
     void setDisallowedMethods(List disallowedMethods);
 }
-
-

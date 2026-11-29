@@ -23,13 +23,9 @@ import org.apache.axis.components.logger.LogFactory;
 import org.apache.axis.utils.Messages;
 import org.slf4j.Logger;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
-
 /**
- * A simple Handler which logs the request and response messages to either
- * the console or a specified file (default "axis.log").
+ * A handler that logs SOAP request and response messages through SLF4J when
+ * the logger is enabled at TRACE level.
  *
  * To use this, deploy it either in both the request and response flows
  * (global, service, or transport) or in just the response flow.  If deployed
@@ -44,20 +40,14 @@ public class LogHandler extends BasicHandler {
         LogFactory.getLog(LogHandler.class.getName());
 
     long start = -1;
-    private boolean writeToConsole = false;
-    private String filename = "axis.log";
 
     public void init() {
         super.init();
-
-        Object opt = this.getOption("LogHandler.writeToConsole");
-        if (opt != null && opt instanceof String &&
-                "true".equalsIgnoreCase((String)opt))
-            writeToConsole = true;
-
-        opt = this.getOption("LogHandler.fileName");
-        if (opt != null && opt instanceof String)
-            filename = (String)opt;
+        if (!log.isTraceEnabled()) {
+            log.warn("LogHandler is configured, but TRACE is disabled for "
+                    + "org.apache.axis.handlers.LogHandler; SOAP messages "
+                    + "will not be logged.");
+        }
     }
 
     public void invoke(MessageContext msgContext) throws AxisFault {
@@ -71,54 +61,29 @@ public class LogHandler extends BasicHandler {
     }
 
     private void logMessages(MessageContext msgContext) throws AxisFault {
+        if (!log.isTraceEnabled()) {
+            return;
+        }
+
         try {
-            PrintWriter writer   = null;
-
-            writer = getWriter();
-
             Message inMsg = msgContext.getRequestMessage();
             Message outMsg = msgContext.getResponseMessage();
 
-            writer.println( "=======================================================" );
+            log.trace("========== AXIS SOAP MESSAGE START ==========");
             if (start != -1) {
-                writer.println( "= " + Messages.getMessage("elapsed00",
-                       "" + (System.currentTimeMillis() - start)));
+                log.trace(Messages.getMessage("elapsed00",
+                        "" + (System.currentTimeMillis() - start)));
             }
-            writer.println( "= " + Messages.getMessage("inMsg00",
-                   (inMsg == null ? "null" : inMsg.getSOAPPartAsString())));
-            writer.println( "= " + Messages.getMessage("outMsg00",
-                   (outMsg == null ? "null" : outMsg.getSOAPPartAsString())));
-            writer.println( "=======================================================" );
-
-            //START FIX: http://nagoya.apache.org/bugzilla/show_bug.cgi?id=16646
-            if (!writeToConsole) {
-              writer.close();
-            }
-            //END FIX: http://nagoya.apache.org/bugzilla/show_bug.cgi?id=16646
-
+            log.trace(Messages.getMessage("inMsg00",
+                    inMsg == null ? "null" : inMsg.getSOAPPartAsString()));
+            log.trace(Messages.getMessage("outMsg00",
+                    outMsg == null ? "null" : outMsg.getSOAPPartAsString()));
+            log.trace("========== AXIS SOAP MESSAGE END ==========");
         } catch( Exception e ) {
             log.error( Messages.getMessage("exception00"), e );
             throw AxisFault.makeFault(e);
         }
     }
-
-    private PrintWriter getWriter() throws IOException {
-        PrintWriter writer;
-
-        // Allow config info to control where we write.
-        if (writeToConsole) {
-            // Writing to the console
-            writer = new PrintWriter(System.out);
-        } else {
-            // Writing to a file.
-            if (filename == null) {
-                filename = "axis.log";
-            }
-            writer = new PrintWriter(new FileWriter( filename, true ));
-        }
-        return writer;
-    }
-
 
     public void onFault(MessageContext msgContext) {
         try {
@@ -128,5 +93,3 @@ public class LogHandler extends BasicHandler {
         }
     }
 };
-
-

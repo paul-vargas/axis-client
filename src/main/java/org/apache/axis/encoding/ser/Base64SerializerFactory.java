@@ -27,5 +27,3 @@ public class Base64SerializerFactory extends BaseSerializerFactory {
         super(Base64Serializer.class, xmlType, javaType);  // Share Base64Serializer instance
     } 
 }
-
-

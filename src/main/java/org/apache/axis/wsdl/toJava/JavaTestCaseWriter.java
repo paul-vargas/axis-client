@@ -333,5 +333,3 @@ public class JavaTestCaseWriter extends JavaClassWriter {
         pw.println();
     }    // writeBindingAssignment
 }    // class JavaTestCasepw
-
-

@@ -53,5 +53,3 @@ public class SourceDataHandlerDeserializer extends JAFDataHandlerDeserializer {
         }
     } // startElement
 } // class SourceDataHandlerDeserializer
-
-

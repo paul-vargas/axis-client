@@ -45,5 +45,3 @@ public class AxisServiceConfigImpl implements AxisServiceConfig {
         return methods;
     }
 }
-
-

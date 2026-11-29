@@ -26,5 +26,3 @@ public class ContainedEntry extends SymTabEntry {
         this.type = type;
     }
 }
-
-

@@ -69,5 +69,3 @@ public class MimeMultipartDataSource implements DataSource {
         return os;
     } // getOutputStream
 } // class MimeMultipartDataSource
-
-

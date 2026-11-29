@@ -44,6 +44,3 @@ public final class MonthDayHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

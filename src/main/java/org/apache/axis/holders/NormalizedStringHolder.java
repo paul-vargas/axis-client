@@ -44,6 +44,3 @@ public final class NormalizedStringHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

@@ -33,7 +33,3 @@ package org.apache.axis.encoding;
  */
 public interface DeserializerFactory extends javax.xml.rpc.encoding.DeserializerFactory { 
 }
-
-
-
-

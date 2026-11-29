@@ -73,8 +73,3 @@ public class WSDDBeanMapping
         context.endElement();
     }
 }
-
-
-
-
-

@@ -88,5 +88,3 @@ public class Base64Serializer implements SimpleValueSerializer {
         return null;
     }
 }
-
-

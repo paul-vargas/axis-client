@@ -48,5 +48,3 @@ public class ImageDataHandlerSerializer extends JAFDataHandlerSerializer {
         super.serialize(name, attributes, dh, context);
     } // serialize
 } // class ImageDataHandlerSerializer
-
-

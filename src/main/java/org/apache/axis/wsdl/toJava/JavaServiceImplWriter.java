@@ -643,5 +643,3 @@ public class JavaServiceImplWriter extends JavaClassWriter {
         pw.println();
     }    // writeSetEndpointAddress
 }    // class JavaServiceImplWriter
-
-

@@ -186,5 +186,3 @@ public class MonthDay implements java.io.Serializable {
             : (month + day) ^ timezone.hashCode();
     }
 }
-
-

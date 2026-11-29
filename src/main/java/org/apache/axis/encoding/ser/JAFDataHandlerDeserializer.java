@@ -100,5 +100,3 @@ public class JAFDataHandlerDeserializer extends DeserializerImpl {
         }
     }
 }
-
-

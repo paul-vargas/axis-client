@@ -198,5 +198,3 @@ public class SunJSSESocketFactory extends JSSESocketFactory implements SecureSoc
         }
     }
 }
-
-

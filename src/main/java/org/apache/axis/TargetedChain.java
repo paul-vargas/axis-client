@@ -44,5 +44,3 @@ public interface TargetedChain extends Chain {
     public Handler   getResponseHandler();
 
 }
-
-

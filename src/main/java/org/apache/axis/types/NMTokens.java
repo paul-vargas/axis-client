@@ -98,5 +98,3 @@ public class NMTokens extends NCName {
         return hash;
     }
 }
-
-

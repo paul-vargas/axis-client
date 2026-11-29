@@ -44,6 +44,3 @@ public final class TimeHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

@@ -76,5 +76,3 @@ public class SchemaVersion2000 implements SchemaVersion {
                                                     Constants.XSD_TIMEINSTANT2000));
     }
 }
-
-

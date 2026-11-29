@@ -26,5 +26,3 @@ package org.apache.axis.wsdl.symbolTable;
  */
 public interface CollectionTE {
 }
-
-

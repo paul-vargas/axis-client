@@ -44,6 +44,3 @@ public final class NonNegativeIntegerHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

@@ -144,4 +144,3 @@ public final class MultipartAttachmentStreams extends IncomingAttachmentStreams 
     }
 
 }
-

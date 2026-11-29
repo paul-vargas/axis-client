@@ -47,5 +47,3 @@ public class MessageEntry extends SymTabEntry {
         return message;
     }    // getMessage
 }    // class MessageEntry
-
-

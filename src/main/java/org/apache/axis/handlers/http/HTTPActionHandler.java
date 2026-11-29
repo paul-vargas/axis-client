@@ -81,5 +81,3 @@ public class HTTPActionHandler extends BasicHandler
         log.debug("Exit: HTTPActionHandler::invoke");
     }
 }
-
-

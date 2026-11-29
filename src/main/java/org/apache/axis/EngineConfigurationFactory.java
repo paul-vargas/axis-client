@@ -61,5 +61,3 @@ public interface EngineConfigurationFactory {
      */
     public EngineConfiguration getServerEngineConfig();
 }
-
-

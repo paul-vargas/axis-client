@@ -428,6 +428,3 @@ public class ClassReader extends ByteArrayInputStream {
         this.attrMethods = attrMethods;
     }
 }
-
-
-

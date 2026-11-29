@@ -44,6 +44,3 @@ public final class UnsignedShortHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

@@ -129,5 +129,3 @@ public class VectorSerializer implements Serializer
         return complexType;
     }
 }
-
-

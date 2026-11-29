@@ -302,5 +302,3 @@ public class SimpleSessionHandler extends BasicHandler
         this.defaultSessionTimeout = defaultSessionTimeout;
     }
 }
-
-

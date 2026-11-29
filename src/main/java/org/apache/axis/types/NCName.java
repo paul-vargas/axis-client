@@ -86,5 +86,3 @@ public class NCName extends Name {
     return bValid;
     }
 }
-
-

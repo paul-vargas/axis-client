@@ -44,6 +44,3 @@ public final class TokenHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

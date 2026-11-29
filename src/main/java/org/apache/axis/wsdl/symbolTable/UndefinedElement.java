@@ -61,5 +61,3 @@ public class UndefinedElement extends Element implements Undefined {
         delegate.update(def);
     }
 }
-
-

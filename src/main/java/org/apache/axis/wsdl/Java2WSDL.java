@@ -682,5 +682,3 @@ public class Java2WSDL {
         System.exit(java2wsdl.run(args));
     }
 }
-
-

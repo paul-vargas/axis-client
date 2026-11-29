@@ -32,5 +32,3 @@ public class InvocationStrategy implements HandlerIterationStrategy {
         handler.invoke(msgContext);
     }
 }
-
-

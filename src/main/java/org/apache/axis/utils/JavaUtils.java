@@ -1369,5 +1369,3 @@ public class JavaUtils
 
     }  /*  For  class  method   JavaUtils.getUniqueValue   */
 }
-
-

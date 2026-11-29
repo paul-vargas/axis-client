@@ -113,5 +113,3 @@ public final class CLUtil
     {
     }
 }
-
-

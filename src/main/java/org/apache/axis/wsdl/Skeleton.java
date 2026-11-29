@@ -22,5 +22,3 @@ import java.io.Serializable;
  */
 public interface Skeleton extends Serializable {
 }
-
-

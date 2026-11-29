@@ -78,5 +78,3 @@ class NodeListImpl implements NodeList {
     }
 
 }
-
-

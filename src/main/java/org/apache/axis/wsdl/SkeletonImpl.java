@@ -223,5 +223,3 @@ public class SkeletonImpl implements Skeleton {
         return value.soapAction;
     }
 }
-
-

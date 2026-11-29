@@ -78,5 +78,3 @@ public class WSDDHandler
         deployment.addHandler(this);
     }
 }
-
-

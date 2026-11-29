@@ -71,5 +71,3 @@ public class DebugHandler extends BasicHandler {
     }
 
 };
-
-

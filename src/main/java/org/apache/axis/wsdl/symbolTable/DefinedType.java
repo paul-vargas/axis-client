@@ -76,5 +76,3 @@ public class DefinedType extends Type {
         return extensionBase;
     }
 }
-
-

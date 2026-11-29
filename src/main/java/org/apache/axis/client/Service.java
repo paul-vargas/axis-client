@@ -905,5 +905,3 @@ public class Service implements javax.xml.rpc.Service, Serializable, Referenceab
         ((TypeMappingRegistryImpl)getTypeMappingRegistry()).doRegisterFromVersion(version);
     }
 }
-
-

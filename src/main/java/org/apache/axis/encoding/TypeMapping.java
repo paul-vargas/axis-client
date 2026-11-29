@@ -113,7 +113,3 @@ public interface TypeMapping
     QName getXMLType(Class javaType, QName xmlType, boolean encoded)
         throws JAXRPCException;
 }
-
-
-
-

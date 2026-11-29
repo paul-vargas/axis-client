@@ -44,5 +44,3 @@ public class TimeDeserializer extends SimpleDeserializer {
         return t.getAsCalendar();
     }
 }
-
-

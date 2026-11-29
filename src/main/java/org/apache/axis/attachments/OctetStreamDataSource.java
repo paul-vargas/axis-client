@@ -57,5 +57,3 @@ public class OctetStreamDataSource implements DataSource {
         return new ByteArrayOutputStream();
     } // getOutputStream
 } // class OctetStreamDataSource
-
-

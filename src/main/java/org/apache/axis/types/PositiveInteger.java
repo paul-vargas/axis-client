@@ -94,5 +94,3 @@ public class PositiveInteger extends NonNegativeInteger {
         }
     }
 } // class NonNegativeInteger
-
-

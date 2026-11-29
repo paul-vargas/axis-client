@@ -112,5 +112,3 @@ public class SimpleDeserializerFactory extends BaseDeserializerFactory {
     }
 
 }
-
-

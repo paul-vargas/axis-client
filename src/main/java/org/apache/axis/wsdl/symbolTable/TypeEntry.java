@@ -511,5 +511,3 @@ public abstract class TypeEntry extends SymTabEntry implements Serializable {
         this.containedElements = containedElements;
     }
 }
-
-

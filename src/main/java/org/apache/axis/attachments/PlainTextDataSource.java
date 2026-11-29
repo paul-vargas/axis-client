@@ -57,5 +57,3 @@ public class PlainTextDataSource implements DataSource {
         return new ByteArrayOutputStream();
     } // getOutputStream
 } // class PlainTextDataSource
-
-

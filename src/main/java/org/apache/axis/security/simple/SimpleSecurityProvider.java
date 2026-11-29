@@ -147,5 +147,3 @@ public class SimpleSecurityProvider implements SecurityProvider {
         return user.getName().compareToIgnoreCase(principal) == 0;
     }
 }
-
-

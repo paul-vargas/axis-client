@@ -81,5 +81,3 @@ public class ImageDataSource implements DataSource {
         return os;
     } // getOutputStream
 } // class ImageDataSource
-
-

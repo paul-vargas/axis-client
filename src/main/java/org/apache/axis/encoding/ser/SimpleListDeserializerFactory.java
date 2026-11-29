@@ -82,5 +82,3 @@ public class SimpleListDeserializerFactory extends BaseDeserializerFactory {
         return new SimpleListDeserializerFactory(clazzType, xmlType);
     }
 }
-
-

@@ -647,5 +647,3 @@ public class XMLChar {
     } // isValidIANAEncoding(String):boolean
 
 } // class XMLChar
-
-

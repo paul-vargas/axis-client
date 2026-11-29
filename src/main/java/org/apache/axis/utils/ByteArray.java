@@ -378,5 +378,3 @@ public class ByteArray extends OutputStream {
         discardBackingStore();
     }
 }
-
-

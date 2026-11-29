@@ -292,5 +292,3 @@ public class SOAPHeaderElement extends MessageElement
         return soapConstants;
     }
 }
-
-

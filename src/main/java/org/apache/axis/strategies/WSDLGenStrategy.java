@@ -33,5 +33,3 @@ public class WSDLGenStrategy implements HandlerIterationStrategy {
         handler.generateWSDL(msgContext);
     }
 }
-
-

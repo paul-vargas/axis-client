@@ -289,5 +289,3 @@ public class Namespaces extends HashMap {
         return namespacePrefixMap.keySet().iterator();
     }
 }
-
-

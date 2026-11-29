@@ -27,5 +27,3 @@ public class EnumSerializerFactory extends BaseSerializerFactory {
         super(EnumSerializer.class, xmlType, javaType);  // Share EnumSerializer instance
     }
 }
-
-

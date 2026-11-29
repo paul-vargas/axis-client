@@ -126,5 +126,3 @@ public class JavaInterfaceWriter extends JavaClassWriter {
         pw.println(parms.signature + ";");
     }    // writeOperation
 }    // class JavaInterfaceWriter
-
-

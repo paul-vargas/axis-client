@@ -136,5 +136,3 @@ public class SunFakeTrustSocketFactory extends JSSESocketFactory {
         }
     }
 }
-
-

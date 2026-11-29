@@ -33,7 +33,3 @@ package org.apache.axis.encoding;
  */
 public interface SerializerFactory extends javax.xml.rpc.encoding.SerializerFactory {
 }
-
-
-
-

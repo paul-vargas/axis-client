@@ -206,5 +206,3 @@ public class JavaTypeWriter implements Generator {
         return new JavaHolderWriter(emitter, type);
     }
 }    // class JavaTypeWriter
-
-

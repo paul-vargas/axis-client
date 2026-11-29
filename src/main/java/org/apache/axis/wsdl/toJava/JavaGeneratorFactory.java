@@ -1656,5 +1656,3 @@ public class JavaGeneratorFactory implements GeneratorFactory {
     }
 
 }    // class JavaGeneratorFactory
-
-

@@ -32,5 +32,3 @@ public class BasicClientConfig extends SimpleProvider {
         deployTransport("http", new SimpleTargetedChain(new HTTPSender()));
     }
 }
-
-

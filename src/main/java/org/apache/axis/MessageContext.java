@@ -1357,5 +1357,3 @@ public class MessageContext implements SOAPMessageContext {
         }
     }
 }
-
-

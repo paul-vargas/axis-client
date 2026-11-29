@@ -67,5 +67,3 @@ public class JAFDataHandlerDeserializerFactory extends BaseDeserializerFactory {
         return deser;
     } // getDeserializerClass
 }
-
-

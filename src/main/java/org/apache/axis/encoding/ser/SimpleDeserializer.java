@@ -430,5 +430,3 @@ public class SimpleDeserializer extends DeserializerImpl {
     }
     
 }
-
-

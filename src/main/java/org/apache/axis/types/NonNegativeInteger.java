@@ -90,5 +90,3 @@ public class NonNegativeInteger extends BigInteger {
         }
     }
 } // class NonNegativeInteger
-
-

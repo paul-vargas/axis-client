@@ -344,5 +344,3 @@ public class DOM2Writer
         return XMLUtils.xmlEncodeString(s);
     }
 }
-
-

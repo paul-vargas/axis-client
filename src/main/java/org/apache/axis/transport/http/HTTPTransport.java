@@ -95,5 +95,3 @@ public class HTTPTransport extends Transport
         cookie2 = context.getProperty(HTTPConstants.HEADER_COOKIE2);
     }
 }
-
-

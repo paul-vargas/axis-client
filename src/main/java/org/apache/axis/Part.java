@@ -109,6 +109,3 @@ public interface Part extends java.io.Serializable
      */
     public String getContentIdRef();
 }
-
-
-

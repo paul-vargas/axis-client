@@ -45,5 +45,3 @@ public interface TransportClientProperties {
      */
     public String getProxyPassword();
 }
-
-

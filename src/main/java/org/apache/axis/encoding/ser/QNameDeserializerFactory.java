@@ -27,5 +27,3 @@ public class QNameDeserializerFactory extends BaseDeserializerFactory {
         super(QNameDeserializer.class, xmlType, javaType);
     }
 }
-
-

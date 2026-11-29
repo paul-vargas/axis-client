@@ -30,5 +30,3 @@ public class DefaultEntityResolver implements org.xml.sax.EntityResolver {
         return XMLUtils.getEmptyInputSource();
     }
 }
-
-

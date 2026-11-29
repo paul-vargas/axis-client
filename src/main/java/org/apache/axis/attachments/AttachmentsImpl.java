@@ -732,5 +732,3 @@ public class AttachmentsImpl implements Attachments {
         return _streams;
     }
 }
-
-

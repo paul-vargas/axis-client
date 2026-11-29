@@ -92,5 +92,3 @@ public class SimpleAuthenticationHandler extends BasicHandler {
         }
     }
 };
-
-

@@ -44,6 +44,3 @@ public final class HexBinaryHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

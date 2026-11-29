@@ -166,5 +166,3 @@ public class Messages {
         return name.substring(0, name.lastIndexOf('.')).intern();
     }
 }
-
-

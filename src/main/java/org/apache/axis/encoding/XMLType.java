@@ -42,5 +42,3 @@ public class XMLType extends Constants {
 //            XSD_DATE = Constants.XSD_DATE;
 //    }
 }
-
-

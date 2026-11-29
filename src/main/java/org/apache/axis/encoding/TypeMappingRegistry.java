@@ -42,7 +42,3 @@ public interface TypeMappingRegistry
      */ 
     public TypeMapping getOrMakeTypeMapping(String encodingStyle);
 }
-
-
-
-

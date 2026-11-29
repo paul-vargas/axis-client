@@ -62,5 +62,3 @@ public class JavaMethod {
         return methods;
     }
 };
-
-

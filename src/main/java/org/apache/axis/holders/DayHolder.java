@@ -44,6 +44,3 @@ public final class DayHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

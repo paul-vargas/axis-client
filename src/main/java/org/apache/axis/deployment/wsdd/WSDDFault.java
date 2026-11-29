@@ -99,5 +99,3 @@ public class WSDDFault extends WSDDElement {
         this.desc = desc;
     }
 }
-
-

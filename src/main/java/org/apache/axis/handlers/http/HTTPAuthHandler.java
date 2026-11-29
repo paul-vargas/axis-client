@@ -68,5 +68,3 @@ public class HTTPAuthHandler extends BasicHandler
         log.debug("Exit: HTTPAuthHandler::invoke");
     }
 }
-
-

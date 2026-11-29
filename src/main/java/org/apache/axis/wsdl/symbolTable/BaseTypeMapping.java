@@ -31,5 +31,3 @@ public abstract class BaseTypeMapping {
      */
     public abstract String getBaseName(QName qName);
 }
-
-

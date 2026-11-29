@@ -44,6 +44,3 @@ public final class YearMonthHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

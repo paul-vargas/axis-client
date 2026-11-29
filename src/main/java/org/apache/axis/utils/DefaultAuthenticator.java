@@ -53,5 +53,3 @@ public class DefaultAuthenticator extends java.net.Authenticator {
         return tcp;
     }
 }
-
-

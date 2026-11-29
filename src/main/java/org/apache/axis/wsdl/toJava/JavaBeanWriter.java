@@ -1441,5 +1441,3 @@ public class JavaBeanWriter extends JavaClassWriter {
         }
     }
 }    // class JavaBeanWriter
-
-

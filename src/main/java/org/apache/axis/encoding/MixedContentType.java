@@ -26,6 +26,3 @@ public interface MixedContentType {
     public MessageElement[] get_any();
     public void set_any(MessageElement[] any);
 }
-    
-
-

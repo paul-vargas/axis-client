@@ -65,5 +65,3 @@ public class NamespaceSelector {
         return isEqual;
     }
 }
-
-

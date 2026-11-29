@@ -43,5 +43,3 @@ public interface XMLEncoder {
     public void writeEncoded(Writer writer, String xmlString)
             throws IOException;
 }
-
-

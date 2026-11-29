@@ -476,5 +476,3 @@ public class SOAPService extends SimpleTargetedChain
         }
     }
 }
-
-

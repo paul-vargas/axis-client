@@ -37,5 +37,3 @@ public class LogMessage extends BasicHandler
             log.info(msg);
     }
 }
-
-

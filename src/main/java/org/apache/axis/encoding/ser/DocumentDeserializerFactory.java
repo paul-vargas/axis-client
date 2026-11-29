@@ -28,5 +28,3 @@ public class DocumentDeserializerFactory extends BaseDeserializerFactory {
         super(DocumentDeserializer.class);
     }
 }
-
-

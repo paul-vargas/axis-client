@@ -196,5 +196,3 @@ public class JavaDefinitionWriter implements Generator {
         }
     }    // collectFaults
 }    // class JavaDefinitionWriter
-
-

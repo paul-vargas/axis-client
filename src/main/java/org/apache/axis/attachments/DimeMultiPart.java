@@ -61,5 +61,3 @@ public final class DimeMultiPart {
         return size;  
     }
 }
-
-

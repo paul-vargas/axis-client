@@ -204,5 +204,3 @@ public abstract class WSDDTargetedChain
         }
     }
 }
-
-

@@ -29,5 +29,3 @@ public class VectorSerializerFactory extends BaseSerializerFactory {
         super(VectorSerializer.class, xmlType, javaType);
     }
 }
-
-

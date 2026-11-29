@@ -40,5 +40,3 @@ public interface Generator {
      */
     public void generate() throws IOException;
 }
-
-

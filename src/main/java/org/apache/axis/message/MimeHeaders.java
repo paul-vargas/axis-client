@@ -67,5 +67,3 @@ public class MimeHeaders extends javax.xml.soap.MimeHeaders
         return size;
     }
 }
-
-

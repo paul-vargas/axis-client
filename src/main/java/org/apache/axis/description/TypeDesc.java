@@ -508,5 +508,3 @@ public class TypeDesc implements Serializable {
         return propertyMap;
     }
 }
-
-

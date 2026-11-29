@@ -190,5 +190,3 @@ public class AxisClientProxy implements InvocationHandler {
         return call;
     }
 }
-
-

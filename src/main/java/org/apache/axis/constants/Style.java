@@ -169,5 +169,3 @@ public class Style extends Enum {
         this.provider = DEFAULT.getProvider();
     }
 }
-
-

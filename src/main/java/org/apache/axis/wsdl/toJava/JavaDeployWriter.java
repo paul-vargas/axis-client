@@ -796,5 +796,3 @@ public class JavaDeployWriter extends JavaWriter {
         return (String)mepStrings.get(mep.toString());
     }
 }    // class JavaDeployWriter
-
-

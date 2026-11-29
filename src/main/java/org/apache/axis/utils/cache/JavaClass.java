@@ -77,5 +77,3 @@ public class JavaClass implements Serializable {
         return jm.getMethod();
     }
 };
-
-

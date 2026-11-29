@@ -57,5 +57,3 @@ public interface IAsyncResult {
      */
     public Throwable getException();
 }
-
-

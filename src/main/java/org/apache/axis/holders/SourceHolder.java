@@ -42,5 +42,3 @@ public final class SourceHolder implements Holder {
         this.value = value;
     }
 }
-
-

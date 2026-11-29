@@ -503,5 +503,3 @@ public class JavaBeanHelperWriter extends JavaClassWriter {
         pw.println();
     }
 }    // class JavaBeanHelperWriter
-
-

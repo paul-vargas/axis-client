@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<deployment name="debugClientConfig"
+            xmlns="http://xml.apache.org/axis/wsdd/"
+            xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+
+  <globalConfiguration>
+    <parameter name="disablePrettyXML" value="true"/>
+    <parameter name="enableNamespacePrefixOptimization" value="false"/>
+
+    <responseFlow>
+      <handler type="java:org.apache.axis.handlers.LogHandler"/>
+    </responseFlow>
+  </globalConfiguration>
+
+  <transport
+      name="http"
+      pivot="java:org.apache.axis.transport.http.HTTPSender"/>
+</deployment>

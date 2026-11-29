@@ -164,5 +164,3 @@ public class JavaServiceIfaceWriter extends JavaClassWriter {
         }
     }    // writeFileBody
 }    // class JavaServiceIfaceWriter
-
-

@@ -295,5 +295,3 @@ public abstract class JavaClassWriter extends JavaWriter {
         pw.println('}');
     }    // writeFileFooter
 }    // abstract class JavaClassWriter
-
-

@@ -93,5 +93,3 @@ public class DefaultHTTPTransportClientProperties
         return proxyPassword;
     }
 }
-
-

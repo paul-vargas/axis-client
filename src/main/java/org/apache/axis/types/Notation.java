@@ -151,5 +151,3 @@ public class Notation implements java.io.Serializable {
         return typeDesc;
     }
 }
-
-

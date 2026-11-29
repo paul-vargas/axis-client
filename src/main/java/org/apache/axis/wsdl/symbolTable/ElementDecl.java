@@ -192,5 +192,3 @@ public class ElementDecl extends ContainedEntry {
         this.documentation = documentation;
     }
 }
-
-

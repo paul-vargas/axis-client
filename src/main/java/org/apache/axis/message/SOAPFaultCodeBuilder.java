@@ -84,5 +84,3 @@ public class SOAPFaultCodeBuilder extends SOAPHandler implements Callback
         }
     }
 }
-
-

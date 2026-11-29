@@ -150,5 +150,3 @@ public class LockableHashtable extends Hashtable {
         return lockedEntries != null && lockedEntries.contains(key);
     }
 }
-
-

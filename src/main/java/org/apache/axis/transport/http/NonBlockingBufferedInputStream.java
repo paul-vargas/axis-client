@@ -173,6 +173,3 @@ public class NonBlockingBufferedInputStream extends InputStream {
         return buffer[offset] & 0xFF;
     }
 }
-
-
-

@@ -64,5 +64,3 @@ public class Language extends Token {
         return true;
     }
 }
-
-

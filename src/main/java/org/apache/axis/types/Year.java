@@ -159,5 +159,3 @@ public class Year implements java.io.Serializable {
         return null == timezone ? year : year ^ timezone.hashCode();
     }
 }
-
-

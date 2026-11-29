@@ -193,6 +193,3 @@ public class WSDDGlobalConfiguration
         return (List)roles.clone();
     }
 }
-
-
-

@@ -68,5 +68,3 @@ public class NMToken extends Token {
         return true;
     }
 }
-
-

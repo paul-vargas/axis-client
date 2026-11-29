@@ -312,5 +312,3 @@ public class SimpleProvider implements EngineConfiguration
         return roles;
     }
 }
-
-

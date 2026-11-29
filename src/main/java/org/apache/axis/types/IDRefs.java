@@ -99,5 +99,3 @@ public class IDRefs extends NCName {
         return hash;
     }
 }
-
-

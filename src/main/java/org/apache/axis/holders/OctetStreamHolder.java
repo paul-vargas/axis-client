@@ -44,6 +44,3 @@ public final class OctetStreamHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

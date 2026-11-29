@@ -207,5 +207,3 @@ public class Status extends Enum {
         super(type, value, name);
     }
 }
-
-

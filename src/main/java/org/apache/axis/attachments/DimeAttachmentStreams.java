@@ -73,5 +73,3 @@ public final class DimeAttachmentStreams extends IncomingAttachmentStreams
    }
 
 }
-
-

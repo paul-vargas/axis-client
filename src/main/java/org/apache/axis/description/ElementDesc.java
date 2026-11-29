@@ -108,5 +108,3 @@ public class ElementDesc extends FieldDesc implements Serializable {
         this.itemQName = itemQName;
     }
 }
-
-

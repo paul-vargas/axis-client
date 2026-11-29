@@ -29,5 +29,3 @@ public interface MessageWithAttachments {
     public Object getAttachment(int index);
     
 }
-
-

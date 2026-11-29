@@ -57,5 +57,3 @@ public class WSDLUtils {
     } // getAddressFromPort
 
 } // class WSDLUtils
-
-

@@ -473,5 +473,3 @@ public class TypeMappingRegistryImpl implements TypeMappingRegistry {
     }
 
 }
-
-

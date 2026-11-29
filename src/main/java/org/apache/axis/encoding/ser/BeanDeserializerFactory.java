@@ -96,5 +96,3 @@ public class BeanDeserializerFactory extends BaseDeserializerFactory {
         propertyMap = getProperties(javaType, typeDesc);
     }
 }
-
-

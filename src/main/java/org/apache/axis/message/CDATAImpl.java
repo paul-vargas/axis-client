@@ -36,5 +36,3 @@ public class CDATAImpl extends org.apache.axis.message.Text
     static final String cdataLC = "<![cdata[";
 
 }
-
-

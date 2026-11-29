@@ -83,8 +83,3 @@ public class WSDDArrayMapping extends WSDDTypeMapping {
         context.endElement();
     }
 }
-
-
-
-
-

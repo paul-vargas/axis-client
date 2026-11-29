@@ -64,5 +64,3 @@ public class DefaultEngineConfigurationFactory
         return factory == null ? null : factory.getServerEngineConfig();
     }
 }
-
-

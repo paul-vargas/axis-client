@@ -363,5 +363,3 @@ public class WSDL2 {
         wsdl2.run(args);
     }    // main
 }    // class WSDL2
-
-

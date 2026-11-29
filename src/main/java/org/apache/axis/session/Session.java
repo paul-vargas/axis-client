@@ -86,5 +86,3 @@ public interface Session
      */ 
     public Object getLockObject();
 }
-
-

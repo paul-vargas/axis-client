@@ -1480,5 +1480,3 @@ public class JavaStubWriter extends JavaClassWriter {
         }
     }
 }    // class JavaStubWriter
-
-

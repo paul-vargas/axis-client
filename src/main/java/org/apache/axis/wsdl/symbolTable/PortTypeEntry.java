@@ -49,5 +49,3 @@ public class PortTypeEntry extends SymTabEntry {
         return portType;
     }    // getPortType
 }    // class PortTypeEntry
-
-

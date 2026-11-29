@@ -867,5 +867,3 @@ public class HTTPSender extends BasicHandler {
         return cookie;
     }
 }
-
-

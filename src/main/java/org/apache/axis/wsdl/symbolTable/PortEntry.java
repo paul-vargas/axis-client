@@ -49,5 +49,3 @@ public class PortEntry extends SymTabEntry {
         return port;
     }
 }
-
-

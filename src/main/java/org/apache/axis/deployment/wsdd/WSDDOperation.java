@@ -206,5 +206,3 @@ public class WSDDOperation extends WSDDElement
         return desc;
     }
 }
-
-

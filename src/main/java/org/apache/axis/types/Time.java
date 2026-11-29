@@ -260,5 +260,3 @@ public class Time implements java.io.Serializable {
         return _value == null ? 0 : _value.hashCode();
     }
 }
-
-

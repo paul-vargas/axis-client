@@ -555,5 +555,3 @@ public class DimeBodyPart {
         return dataSize;
     }
 }
-
-

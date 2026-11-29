@@ -54,5 +54,3 @@ public abstract class MultiPartInputStream extends
     public abstract String getContentId();
 
 }
-
-

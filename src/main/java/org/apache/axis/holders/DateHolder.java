@@ -43,6 +43,3 @@ public final class DateHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

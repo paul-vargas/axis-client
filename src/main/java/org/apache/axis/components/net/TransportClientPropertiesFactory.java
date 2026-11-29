@@ -55,5 +55,3 @@ public class TransportClientPropertiesFactory {
         return tcp;
     }
 }
-
-

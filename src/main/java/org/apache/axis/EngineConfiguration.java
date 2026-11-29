@@ -168,5 +168,3 @@ public interface EngineConfiguration {
      */
     List getRoles();
 }
-
-

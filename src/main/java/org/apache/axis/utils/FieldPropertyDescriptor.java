@@ -151,5 +151,3 @@ public class FieldPropertyDescriptor extends BeanPropertyDescriptor {
         return field;
     }
 }
-
-

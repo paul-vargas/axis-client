@@ -87,6 +87,3 @@ public class JDK13IO extends Component implements ImageIO {
         }
     } // loadImage
 }
-
-
-

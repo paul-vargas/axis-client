@@ -788,5 +788,3 @@ implements org.w3c.dom.Document, java.io.Serializable {
         throw new DOMException(DOMException.NOT_SUPPORTED_ERR, "");
     }
 }
-
-

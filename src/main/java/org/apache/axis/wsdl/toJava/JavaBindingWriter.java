@@ -229,5 +229,3 @@ public class JavaBindingWriter implements Generator {
         }	       
     }
 }    // class JavaBindingWriter
-
-

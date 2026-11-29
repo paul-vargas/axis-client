@@ -68,6 +68,3 @@ public class ImageIOFactory {
         return imageIO;
     }
 }
-
-
-

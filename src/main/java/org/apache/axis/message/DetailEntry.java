@@ -26,5 +26,3 @@ public class DetailEntry extends MessageElement implements javax.xml.soap.Detail
         super(name);
     }
 }
-
-

@@ -46,5 +46,3 @@ public class SimpleSerializerFactory extends BaseSerializerFactory {
     }
     
 }
-
-

@@ -29,5 +29,3 @@ public class MapSerializerFactory extends BaseSerializerFactory {
         super(MapSerializer.class, xmlType, javaType);
     }
 }
-
-

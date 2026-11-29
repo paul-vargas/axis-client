@@ -133,5 +133,3 @@ public class FieldDesc implements Serializable {
         this.minOccursIs0 = minOccursIs0;
     }
 }
-
-

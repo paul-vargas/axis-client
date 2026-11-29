@@ -44,6 +44,3 @@ public final class URIHolder implements Holder {
         this.value = value;
     }
 }
-
-
-

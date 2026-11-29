@@ -96,5 +96,3 @@ public final class DimeTypeNameFormat {
         return parseByte(x.byteValue());
     }
 }
-
-

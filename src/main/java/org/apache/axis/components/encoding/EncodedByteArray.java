@@ -94,5 +94,3 @@ class EncodedByteArray {
         return new String(array, 0, pointer, charsetName);
     }
 }
-
-

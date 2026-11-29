@@ -35,5 +35,3 @@ public class SimpleListSerializerFactory extends BaseSerializerFactory {
         super(SimpleListSerializer.class, xmlType, javaType);
     }
 }
-
-

@@ -1233,6 +1233,3 @@ public class DeserializationContext extends DefaultHandler
     	public void comment(char[] arg0, int arg1, int arg2) throws SAXException {}
     }
 }
-
-
-

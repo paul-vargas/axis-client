@@ -285,5 +285,3 @@ public class Base64 {
         }
     }
 }
-
-

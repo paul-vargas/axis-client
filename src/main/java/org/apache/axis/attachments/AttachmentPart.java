@@ -612,5 +612,3 @@ public class AttachmentPart extends javax.xml.soap.AttachmentPart
         datahandler = null;
     }
 }
-
-

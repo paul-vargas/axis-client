@@ -110,5 +110,3 @@ public class SOAPBodyElement extends MessageElement
     }
 
 }
-
-

@@ -164,5 +164,3 @@ public abstract class SymTabEntry {
         return string;
     }    // toString
 }    // abstract class SymTabEntry
-
-

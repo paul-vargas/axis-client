@@ -35,5 +35,3 @@ public class OctetStream {
         this.bytes = bytes;
     }
 }
-
-

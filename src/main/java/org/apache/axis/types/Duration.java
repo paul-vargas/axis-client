@@ -496,5 +496,3 @@ public class Duration implements java.io.Serializable {
         return ret;
     }
 }
-
-

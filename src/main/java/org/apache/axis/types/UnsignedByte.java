@@ -70,5 +70,3 @@ public class UnsignedByte extends UnsignedShort {
     }
 
 }
-
-

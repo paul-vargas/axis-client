@@ -354,5 +354,3 @@ public class DefaultSocketFactory implements SocketFactory {
         return true;
     }
 }
-
-

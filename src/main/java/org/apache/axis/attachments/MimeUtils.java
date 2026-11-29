@@ -320,5 +320,3 @@ public class MimeUtils {
         return multipart;
     }
 }
-
-

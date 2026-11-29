@@ -60,5 +60,3 @@ public class JAFDataHandlerSerializerFactory extends BaseSerializerFactory {
         return ser;
     } // getSerializerClass
 }
-
-

@@ -230,5 +230,3 @@ public class SimpleChain extends BasicHandler implements Chain {
         return( root );
     }
 }
-
-

@@ -50,5 +50,3 @@ public class CollectionType extends DefinedType implements CollectionTE {
         return wrapped;
     }
 }
-
-

@@ -124,5 +124,3 @@ public class SOAPConnectionImpl extends javax.xml.soap.SOAPConnection {
         closed = true;
     }
 }
-
-

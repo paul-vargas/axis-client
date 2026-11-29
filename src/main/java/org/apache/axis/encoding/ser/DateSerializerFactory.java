@@ -27,5 +27,3 @@ public class DateSerializerFactory extends BaseSerializerFactory {
         super(DateSerializer.class, xmlType, javaType);   // true indicates shared class
     }
 }
-
-

@@ -72,6 +72,3 @@ public class MerlinIO extends Component implements ImageIO {
         return javax.imageio.ImageIO.read(in);
     }
 }
-
-
-

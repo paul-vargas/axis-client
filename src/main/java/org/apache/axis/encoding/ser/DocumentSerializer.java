@@ -68,5 +68,3 @@ public class DocumentSerializer implements Serializer {
         return null;
     }
 }
-
-

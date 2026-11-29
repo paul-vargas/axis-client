@@ -45,5 +45,3 @@ public abstract class BaseFactory {
         return method;
     }
 }
-
-

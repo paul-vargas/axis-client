@@ -322,5 +322,3 @@ public class SimpleListDeserializer extends SimpleDeserializer {
     }
 
 }
-
-

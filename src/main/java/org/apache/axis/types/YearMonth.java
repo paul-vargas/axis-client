@@ -183,5 +183,3 @@ public class YearMonth implements java.io.Serializable {
             : (month + year) ^ timezone.hashCode();
     }
 }
-
-

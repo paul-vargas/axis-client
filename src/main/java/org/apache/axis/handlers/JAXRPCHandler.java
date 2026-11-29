@@ -63,5 +63,3 @@ public class JAXRPCHandler extends BasicHandler {
         impl.destroy();
     }
 }
-
-

@@ -141,5 +141,3 @@ public class SimpleSession implements Session
         return rep;
     }
 }
-
-

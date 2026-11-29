@@ -28,4 +28,3 @@ public class TimeDeserializerFactory extends BaseDeserializerFactory {
         super(TimeDeserializer.class, xmlType, javaType);
     }
 }
-

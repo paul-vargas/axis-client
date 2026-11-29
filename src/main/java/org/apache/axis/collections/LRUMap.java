@@ -202,5 +202,3 @@ public class LRUMap extends SequencedHashMap implements Externalizable {
     // without changing the format, we can still deserialize properly.
     private static final long serialVersionUID = 2197433140769957051L;
 }
-
-

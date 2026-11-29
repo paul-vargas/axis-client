@@ -231,5 +231,3 @@ public class Text extends NodeImpl implements javax.xml.soap.Text {
     }
 
 }
-
-

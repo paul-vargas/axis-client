@@ -155,5 +155,3 @@ public class WSDDJAXRPCHandlerInfoChain extends WSDDHandler {
         _roles = roles;
     }
 }
-
-

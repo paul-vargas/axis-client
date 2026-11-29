@@ -155,5 +155,3 @@ public class Month implements java.io.Serializable {
         return null == timezone ? month : month ^ timezone.hashCode();
     }
 }
-
-

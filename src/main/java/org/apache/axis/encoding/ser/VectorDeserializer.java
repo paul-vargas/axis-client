@@ -157,5 +157,3 @@ public class VectorDeserializer extends DeserializerImpl
         v.setElementAt(value, offset);
     }
 }
-
-

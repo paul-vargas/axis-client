@@ -148,5 +148,3 @@ public class FaultableHandler extends BasicHandler {
         return( workHandler.canHandleBlock(qname) );
     }
 };
-
-

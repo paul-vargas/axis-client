@@ -373,5 +373,3 @@ public class WSDL2Java extends WSDL2 {
         wsdl2java.run(args);
     }
 }
-
-

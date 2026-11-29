@@ -1397,6 +1397,3 @@ public class SOAPPart extends javax.xml.soap.SOAPPart implements Part
         return (currentForm == SOAPPart.FORM_INPUTSTREAM || currentForm == SOAPPart.FORM_BODYINSTREAM);        
     }
 }
-
-
-

@@ -1485,5 +1485,3 @@ public class JavaServiceDesc implements ServiceDesc {
         return implClass != null;
     }
 }
-
-

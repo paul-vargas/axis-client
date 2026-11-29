@@ -58,5 +58,3 @@ public class OctetStreamDataHandlerDeserializer extends JAFDataHandlerDeserializ
         }
     } // startElement
 } // class OctetStreamDataHandlerDeserializer
-
-

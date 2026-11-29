@@ -901,5 +901,3 @@ public class AxisFault extends java.rmi.RemoteException {
         removeFaultDetail(Constants.QNAME_FAULTDETAIL_HOSTNAME);
     }
 }
-
-

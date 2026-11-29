@@ -229,5 +229,3 @@ public class BodyBuilder extends SOAPHandler
     {
     }
 }
-
-

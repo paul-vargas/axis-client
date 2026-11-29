@@ -39,5 +39,3 @@ public class AttributeDesc extends FieldDesc implements Serializable {
         setXmlName(new QName("", name));
     }
 }
-
-

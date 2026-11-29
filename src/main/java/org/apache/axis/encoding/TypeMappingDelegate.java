@@ -238,5 +238,3 @@ public class TypeMappingDelegate implements TypeMapping {
         delegate.setDoAutoTypes(doAutoTypes);
     }
 }
-
-

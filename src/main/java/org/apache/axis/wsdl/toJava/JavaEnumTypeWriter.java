@@ -373,5 +373,3 @@ public class JavaEnumTypeWriter extends JavaClassWriter {
         }
     }
 }    // class JavaEnumTypeWriter
-
-

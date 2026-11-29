@@ -60,5 +60,3 @@ public class ServiceEntry extends SymTabEntry {
         return service;
     }    // getService
 }    // class ServiceEntry
-
-

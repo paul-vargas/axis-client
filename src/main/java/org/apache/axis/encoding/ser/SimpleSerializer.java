@@ -292,5 +292,3 @@ public class SimpleSerializer implements SimpleValueSerializer {
 
     }
 }
-
-

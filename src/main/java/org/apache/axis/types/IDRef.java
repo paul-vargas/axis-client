@@ -35,5 +35,3 @@ public class IDRef extends NCName {
         super(stValue);
     }
 }
-
-

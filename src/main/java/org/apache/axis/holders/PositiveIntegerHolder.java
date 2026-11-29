@@ -44,6 +44,3 @@ public final class PositiveIntegerHolder implements Holder {
         this.value = value;
     }
 }
-
-
-
