@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sample-consumer
+
+axis:
+  clients:
+    sample:
+      endpoint: ${SAMPLE_ENDPOINT:http://localhost:8002/sample/services/SampleWS}
+      timeout-ms: 30000
+      maintain-session: false
+      interceptors:
+        - correlation
+        - soap-trace
+
+  interceptors:
+    correlation:
+      enabled: true
+      header: X-Correlation-ID
+
+    soap-trace:
+      enabled: ${AXIS_SOAP_TRACE:false}
+      logger: org.apache.axis.client.soap.SampleWS
+      level: TRACE
